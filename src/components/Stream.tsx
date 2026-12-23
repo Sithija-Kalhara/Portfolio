@@ -30,6 +30,7 @@ export function Stream({ lang }: { lang: Lang }) {
           <p className="hero-actions">
             <a className="button" href={links.youtube} target="_blank" rel="noopener noreferrer">{t.youtube}</a>
             <a className="text-link" href={links.tiktok} target="_blank" rel="noopener noreferrer">{t.tiktok}</a>
+            <a className="text-link" href={lang === "ja" ? "/ja/mr-flexy" : "/mr-flexy"}>{t.more}</a>
           </p>
         </div>
         <div className="player">

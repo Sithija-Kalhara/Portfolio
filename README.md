@@ -21,6 +21,8 @@ Needs Node.js 18.18 or newer.
 | All other text, English and Japanese | `src/data/copy.ts` |
 | Contact details and links | `src/data/site.ts` |
 | What NEXUS knows | `SITHIJA_CONTEXT` in `src/app/api/chat/route.ts` |
+| Mr. Flexy page (`/mr-flexy`) | `flexy` in `src/data/copy.ts` |
+| Portrait | `public/sithija-kalhara.jpg` |
 | Résumé | `scripts/resume.html`, printed to `public/resume.pdf` |
 
 Posts come from dev.to by themselves.

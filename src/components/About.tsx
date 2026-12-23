@@ -1,5 +1,5 @@
 import Image from "next/image";
-import portrait from "@/assets/portrait.png";
+import portrait from "../../public/sithija-kalhara.jpg";
 import { copy } from "@/data/copy";
 import { stackGroups, timeline, usedIn } from "@/data/projects";
 import type { Lang } from "@/data/site";
@@ -10,7 +10,7 @@ export function About({ lang }: { lang: Lang }) {
     <section id="about" className="section wrap">
       <h2>{t.title}</h2>
       <div className="about">
-        <Image src={portrait} alt={t.portrait} className="portrait" sizes="(max-width: 760px) 60vw, 300px" />
+        <Image src={portrait} alt={t.portrait} className="portrait" sizes="(max-width: 760px) 60vw, 380px" />
         <div className="bio">
           {t.bio.map((p) => <p key={p}>{p}</p>)}
         </div>

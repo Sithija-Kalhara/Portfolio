@@ -1,6 +1,7 @@
 export type Lang = "en" | "ja";
 
 export const BASE_URL = "https://www.sithijakalhara.com";
+export const PORTRAIT = `${BASE_URL}/sithija-kalhara.jpg`;
 export const EMAIL = "sithijakalhara2@gmail.com";
 export const PHONE = "+94712058956";
 export const CODING_SINCE = 2019;
@@ -13,6 +14,8 @@ export const links = {
   youtube: "https://www.youtube.com/@mrflexy1",
   tiktok: "https://www.tiktok.com/@mr._.flexy",
   facebook: "https://www.facebook.com/sithijakalhara0/",
+  facebookGaming: "https://www.facebook.com/mrflexy2/",
+  instagram: "https://www.instagram.com/sithija_kalhara2/",
   whatsapp: "https://wa.me/94712058956",
   email: `mailto:${EMAIL}`,
 };

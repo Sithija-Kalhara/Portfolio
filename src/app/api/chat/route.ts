@@ -23,7 +23,7 @@ When user asks about a specific social media, give ONLY that one. Don't dump all
 When user asks about contact, ask which method they prefer first.
 
 SITHIJA KALHARA PROFILE:
-- Name: Sithija Kalhara | Alias: Mr. Flexy | Location: Oyama, Japan (from Sri Lanka)
+- Name: Sithija Kalhara | Gaming name: Mr. Flexy (the same person) | Location: Oyama, Japan (from Sri Lanka)
 - Email: sithijakalhara2@gmail.com | Phone: +94712058956
 - Portfolio: https://www.sithijakalhara.com
 
@@ -195,7 +195,7 @@ function getFallbackResponse(message: string, prevAIMessage = ""): { text: strin
   if (msg.includes("skill") || msg.includes("tech") || msg.includes("stack"))
     return { text: "Sithija's stack 🔥 — **React, Next.js, Node.js, TypeScript**, MongoDB, Three.js, Cloudflare, Docker + AI APIs!", action: "stack" };
   if (msg.includes("gaming") || msg.includes("flexy") || msg.includes("stream"))
-    return { text: "As **Mr. Flexy** — YouTube @mrflexy1, TikTok @mr._.flexy. Apex Legends, Free Fire, CoC. Bilingual Sinhala+English! 🎮", action: "stream" };
+    return { text: "**Mr. Flexy** is Sithija Kalhara himself, his gaming name! YouTube @mrflexy1, TikTok @mr._.flexy. Apex Legends, Free Fire, CoC. Bilingual Sinhala+English! 🎮", action: "stream" };
   if (msg.includes("experience") || msg.includes("education") || msg.includes("chuo") || msg.includes("background"))
     return { text: "Coding since **2019** (self-taught), founded **Eyerone** in 2023, studying at **Chuo College of AI** in Japan now. From zero to full-stack founder! 💪", action: "experience" };
   if (msg.includes("github stats") || msg.includes("stats") || msg.includes("commit"))
