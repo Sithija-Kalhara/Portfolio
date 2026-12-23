@@ -11,6 +11,7 @@ type MagneticButtonProps = {
   icon?: ReactNode;
   external?: boolean;
   className?: string;
+  download?: string;
 };
 
 export function MagneticButton({
@@ -20,6 +21,7 @@ export function MagneticButton({
   icon,
   external = true,
   className,
+  download,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLAnchorElement>(null);
   const x = useMotionValue(0);
@@ -46,6 +48,7 @@ export function MagneticButton({
     <motion.a
       ref={ref}
       href={href}
+      download={download}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       onMouseMove={handleMouseMove}

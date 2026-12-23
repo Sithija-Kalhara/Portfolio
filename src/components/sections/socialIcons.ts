@@ -5,6 +5,7 @@ import {
   Facebook,
   Mail,
   MessageCircle,
+  PenLine,
   type LucideIcon,
 } from "lucide-react";
 
@@ -14,5 +15,6 @@ export const socialIconMap: Record<string, LucideIcon> = {
   youtube: Youtube,
   facebook: Facebook,
   mail: Mail,
+  devto: PenLine,
   whatsapp: MessageCircle,
 };

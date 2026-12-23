@@ -1,5 +1,6 @@
 "use client";
 
+import { useLang, useT } from "@/lib/i18n";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Send, X, Minimize2, Maximize2, Phone, Mail, MessageCircle, ExternalLink, Mic, MicOff } from "lucide-react";
@@ -35,7 +36,7 @@ function getDynamicSuggestions(messages: Message[]): string[] {
   if (history.includes("skill") || history.includes("tech") || history.includes("stack"))
     return ["Tell me about Eyerone", "Is he available?", "Show his projects", "How to hire him?"];
   if (history.includes("contact") || history.includes("hire") || history.includes("freelance"))
-    return ["What's his rate?", "Show projects", "ඔහු ගැන කියන්න", "GitHub stats"];
+    return ["Tell me about Eyerone", "Show projects", "ඔහු ගැන කියන්න", "GitHub stats"];
   if (history.includes("gaming") || history.includes("flexy") || history.includes("stream"))
     return ["Show his projects", "What's his stack?", "Contact karanna", "About Eyerone"];
   // default
@@ -147,11 +148,16 @@ function isSinhala(text: string): boolean {
 
 // ── Main NEXUS Chat ───────────────────────────────────────────────────────────
 export function NEXUSChat() {
+  const t = useT();
+  const lang = useLang();
   const [open,      setOpen]      = useState(false);
   const [minimized, setMin]       = useState(false);
   const [messages,  setMessages]  = useState<Message[]>([{
     role: "assistant",
-    content: "Hey! I'm **NEXUS** — Sithija's AI assistant. Ask me anything about his skills, projects, or availability. 🎮\n\nTip: Type **/** to see quick shortcuts!",
+    content: t(
+      "Hey! I'm **NEXUS** — Sithija's AI assistant. Ask me anything about his skills, projects, or availability. 🎮\n\nTip: Type **/** to see quick shortcuts!",
+      "こんにちは!シティジャのAIアシスタント、**NEXUS**です。スキルや制作物、連絡方法について何でも聞いてください。🎮"
+    ),
   }]);
   const [input,    setInput]    = useState("");
   const [loading,  setLoading]  = useState(false);
@@ -181,7 +187,7 @@ export function NEXUSChat() {
   const toggleVoice = useCallback(() => {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      alert("Voice input not supported in this browser. Try Chrome!");
+      setMessages(prev => [...prev, { role: "assistant", content: t("Voice input isn't supported in this browser. Type your question instead.", "このブラウザは音声入力に対応していません。文字で入力してください。") }]);
       return;
     }
     if (listening) {
@@ -190,7 +196,7 @@ export function NEXUSChat() {
       return;
     }
     const recognition = new SpeechRecognition();
-    recognition.lang = "en-US";
+    recognition.lang = lang === "ja" ? "ja-JP" : "en-US";
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
     recognition.onresult = (e: any) => {
@@ -203,7 +209,8 @@ export function NEXUSChat() {
     recognitionRef.current = recognition;
     recognition.start();
     setListening(true);
-  }, [listening]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [listening, lang]);
 
   // ── Send message ─────────────────────────────────────────────────────────────
   async function send(text = input) {
@@ -226,10 +233,11 @@ export function NEXUSChat() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: [...messages, { role: "user", content: apiContent }],
+          messages: [...messages.slice(1).slice(-10), { role: "user", content: apiContent }],
           lang: isSinhala(text) ? "si" : "en",
         }),
       });
+      if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
       const reply = data.text ?? "Sorry, I had trouble with that. Try again!";
       const showContact = shouldShowContact(text, reply);
@@ -253,7 +261,7 @@ export function NEXUSChat() {
     );
   }
 
-  const suggestions = getDynamicSuggestions(messages);
+  const suggestions = lang === "ja" && messages.length === 1 ? ["技術スタックは?", "Eyeroneのプロジェクトとは?", "連絡方法は?"] : getDynamicSuggestions(messages);
 
   return (
     <>
@@ -268,7 +276,7 @@ export function NEXUSChat() {
             className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-full border border-signal-violet/50 bg-void/90 px-4 py-3 shadow-glow-violet backdrop-blur-xl transition-all hover:shadow-glow-cyan"
           >
             <NEXUSAvatar size={28} pulse />
-            <span className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink">Ask NEXUS</span>
+            <span className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink">{t("Ask NEXUS", "NEXUSに質問")}</span>
           </motion.button>
         )}
       </AnimatePresence>
@@ -293,11 +301,11 @@ export function NEXUSChat() {
                 </div>
               </div>
               <div className="flex items-center gap-1.5">
-                <button onClick={() => setMin(v => !v)}
+                <button onClick={() => setMin(v => !v)} aria-label={minimized ? t("Expand chat", "広げる") : t("Minimize chat", "最小化")}
                   className="flex h-7 w-7 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-panel hover:text-ink">
                   {minimized ? <Maximize2 size={13}/> : <Minimize2 size={13}/>}
                 </button>
-                <button onClick={() => setOpen(false)}
+                <button onClick={() => setOpen(false)} aria-label={t("Close chat", "閉じる")}
                   className="flex h-7 w-7 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-panel hover:text-ink">
                   <X size={13}/>
                 </button>
@@ -362,18 +370,20 @@ export function NEXUSChat() {
                             if (match) setInput(match);
                           }
                         }}
-                        placeholder="Ask or type / for shortcuts…"
+                        placeholder={t("Ask or type / for shortcuts…", "質問を入力…")}
+                        aria-label={t("Ask a question", "質問を入力")}
+                        maxLength={500}
                         className="flex-1 bg-transparent font-mono text-sm text-ink placeholder:text-ink-faint focus:outline-none"
                       />
                       {/* Voice button */}
-                      <button onClick={toggleVoice}
+                      <button onClick={toggleVoice} aria-label={t("Voice input", "音声入力")}
                         className={cn("flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg transition-all",
                           listening
                             ? "bg-signal-crimson/20 text-signal-crimson animate-pulse"
                             : "text-ink-faint hover:bg-panel hover:text-ink")}>
                         {listening ? <MicOff size={13}/> : <Mic size={13}/>}
                       </button>
-                      <button onClick={() => send()} disabled={!input.trim() || loading}
+                      <button aria-label={t("Send", "送信")} onClick={() => send()} disabled={!input.trim() || loading}
                         className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-signal-violet/80 text-white transition-all hover:bg-signal-violet disabled:opacity-40">
                         <Send size={13}/>
                       </button>

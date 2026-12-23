@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { techCategories, type TechItem } from "@/data/profile";
@@ -41,6 +42,7 @@ const iconColor: Record<string, string> = {
 };
 
 export function TechCard({ item, index }: { item: TechItem; index: number }) {
+  const t = useT();
   const accent = accentStyles[item.category];
   const usedIn = projectsUsing(item.name);
   const Icon   = (techIcons as Record<string, (props: { className?: string }) => JSX.Element>)[item.icon];
@@ -83,8 +85,8 @@ export function TechCard({ item, index }: { item: TechItem; index: number }) {
       {/* real usage instead of a self-rated % */}
       <span className="mt-3 block border-t border-panel-border/60 pt-2 font-mono text-[10px] uppercase leading-snug tracking-[0.12em] text-ink-faint">
         {usedIn.length > 0
-          ? <>Used in · <span className="text-ink-dim normal-case tracking-normal">{usedIn.slice(0, 2).join(", ")}{usedIn.length > 2 ? ` +${usedIn.length - 2}` : ""}</span></>
-          : techCategories.find((c) => c.key === item.category)?.description}
+          ? <>{t("Used in", "使用先")} · <span className="text-ink-dim normal-case tracking-normal">{usedIn.slice(0, 2).join(", ")}{usedIn.length > 2 ? ` +${usedIn.length - 2}` : ""}</span></>
+          : techCategories.filter((c) => c.key === item.category).map((c) => t(c.description, c.descriptionJa))}
       </span>
     </motion.div>
   );

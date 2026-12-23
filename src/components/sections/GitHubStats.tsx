@@ -1,11 +1,11 @@
 "use client";
 
+import { useT } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Github, Flame, Star, Code2 } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionTag } from "@/components/ui/SectionTag";
 import { CODING_SINCE } from "@/data/profile";
 
 const GITHUB_USER = "Sithija-Kalhara";
@@ -150,13 +150,14 @@ function StreakRing({ value, pct }: { value: number; pct: number }) {
 }
 
 function MonthlyActivityChart({ data }: { data: Contributions }) {
+  const t = useT();
   const months = monthlyTotals(data);
   const max = Math.max(1, ...months.map((m) => m.total));
 
   return (
     <div className="flex h-full flex-col">
       <div className="mb-1 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
-        Monthly Activity
+        {t("Monthly Activity", "月ごとの活動")}
       </div>
       <div className="flex flex-1 items-end gap-[6px] pt-2">
         {months.map((m, i) => (
@@ -178,6 +179,7 @@ function MonthlyActivityChart({ data }: { data: Contributions }) {
 }
 
 export function GitHubStats() {
+  const t = useT();
   const [data, setData] = useState<GitHubData | null>(null);
   const [fetchFailed, setFetchFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -219,7 +221,7 @@ export function GitHubStats() {
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal delay={0.05}>
           <h2 className="mt-8 max-w-xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-            Code by the numbers.
+            {t("Code by the numbers.", "数字で見るコード。")}
           </h2>
         </Reveal>
 
@@ -247,10 +249,10 @@ export function GitHubStats() {
                 <div>
                   <div className="flex items-center gap-2">
                     <div className="font-display text-base font-semibold text-ink">
-                      {data?.name || "Sithija Kalhara"}
+                      Sithija Kalhara
                     </div>
                     <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-emerald-400">
-                      {new Date().getFullYear() - CODING_SINCE}+ yrs
+                      {new Date().getFullYear() - CODING_SINCE}+ {t("yrs", "年")}
                     </span>
                   </div>
                   <a
@@ -268,9 +270,9 @@ export function GitHubStats() {
 
               <div className="grid grid-cols-3 gap-3 border-t border-panel-border pt-4">
                 {[
-                  { icon: <Github size={14} />, label: "Repos", value: data ? data.public_repos : "—" },
-                  { icon: <Code2 size={14} />, label: "Languages", value: data ? data.languages : "—" },
-                  { icon: <Star size={14} />, label: "Stars", value: data ? data.stars : "—" },
+                  { icon: <Github size={14} />, label: t("Repos", "リポジトリ"), value: data ? data.public_repos : "—" },
+                  { icon: <Code2 size={14} />, label: t("Languages", "言語"), value: data ? data.languages : "—" },
+                  { icon: <Star size={14} />, label: t("Stars", "スター"), value: data ? data.stars : "—" },
                 ].map((s) => (
                   <div key={s.label} className="text-center">
                     <div className="flex justify-center text-signal-cyan">{s.icon}</div>
@@ -283,7 +285,7 @@ export function GitHubStats() {
               {/* Top Languages */}
               {data?.topLangs && data.topLangs.length > 0 && (
                 <div className="border-t border-panel-border pt-4">
-                  <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-ink-faint">Top Languages</div>
+                  <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-ink-faint">{t("Top Languages", "よく使う言語")}</div>
                   <div className="space-y-2">
                     {data.topLangs.map(({ lang, count }) => {
                       const total = data.topLangs.reduce((a, b) => a + b.count, 0);
@@ -313,7 +315,7 @@ export function GitHubStats() {
 
               {fetchFailed && (
                 <div className="border-t border-panel-border pt-3 font-mono text-[10px] text-ink-faint">
-                  Live stats unavailable — showing placeholders.
+                  {t("Live stats can't be loaded right now.", "現在データを読み込めません。")}
                 </div>
               )}
             </motion.div>
@@ -331,7 +333,7 @@ export function GitHubStats() {
                     <div className="font-display text-2xl font-bold text-ink sm:text-3xl">
                       {data.contributions.total.toLocaleString()}
                     </div>
-                    <div className="mt-1.5 text-xs text-ink-dim">Total Contributions</div>
+                    <div className="mt-1.5 text-xs text-ink-dim">{t("Total Contributions", "合計")}</div>
                     <div className="mt-0.5 font-mono text-[10px] text-ink-faint">
                       {formatShort(data.contributions.firstDate, true)} - Present
                     </div>
@@ -346,7 +348,7 @@ export function GitHubStats() {
                           : 0
                       }
                     />
-                    <div className="text-xs font-semibold text-signal-crimson">Current Streak</div>
+                    <div className="text-xs font-semibold text-signal-crimson">{t("Current Streak", "現在の連続")}</div>
                     <div className="font-mono text-[10px] text-ink-faint">
                       {formatRange(data.contributions.currentStreakStart, data.contributions.currentStreakEnd)}
                     </div>
@@ -356,7 +358,7 @@ export function GitHubStats() {
                     <div className="font-display text-2xl font-bold text-ink sm:text-3xl">
                       {data.contributions.longestStreak}
                     </div>
-                    <div className="mt-1.5 text-xs text-ink-dim">Longest Streak</div>
+                    <div className="mt-1.5 text-xs text-ink-dim">{t("Longest Streak", "最長の連続")}</div>
                     <div className="mt-0.5 font-mono text-[10px] text-ink-faint">
                       {formatRange(data.contributions.longestStreakStart, data.contributions.longestStreakEnd)}
                     </div>
@@ -364,7 +366,7 @@ export function GitHubStats() {
                 </div>
               ) : (
                 <div className="text-center font-mono text-[10px] text-ink-faint">
-                  {fetchFailed || contributionsUnavailable ? "Streak data unavailable." : "Loading…"}
+                  {fetchFailed || contributionsUnavailable ? t("See the streak on GitHub", "GitHubで確認できます") : t("Loading…", "読み込み中…")}
                 </div>
               )}
             </motion.div>
@@ -380,7 +382,7 @@ export function GitHubStats() {
                 <MonthlyActivityChart data={data.contributions} />
               ) : (
                 <div className="flex flex-1 items-center justify-center text-center font-mono text-[10px] text-ink-faint">
-                  {fetchFailed || contributionsUnavailable ? "Chart data unavailable." : "Loading…"}
+                  {fetchFailed || contributionsUnavailable ? t("See the activity on GitHub", "GitHubで確認できます") : t("Loading…", "読み込み中…")}
                 </div>
               )}
             </motion.div>
@@ -394,13 +396,13 @@ export function GitHubStats() {
             className="overflow-hidden rounded-2xl border border-panel-border bg-panel/30 p-5 backdrop-blur-sm transition-all hover:border-signal-violet/30"
           >
             <div className="mb-3 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
-              Contribution Activity
+              {t("Contribution Activity", "コントリビューション")}
             </div>
             {data?.contributions ? (
               <ContributionHeatmap data={data.contributions} />
             ) : (
               <div className="font-mono text-[10px] text-ink-faint">
-                {fetchFailed || contributionsUnavailable ? "Live stats unavailable." : "Loading…"}
+                {fetchFailed || contributionsUnavailable ? t("See the calendar on GitHub", "GitHubで確認できます") : t("Loading…", "読み込み中…")}
               </div>
             )}
           </motion.div>

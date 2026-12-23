@@ -1,18 +1,18 @@
 "use client";
 
+import { useT } from "@/lib/i18n";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Send, ArrowUpRight, Loader2, CheckCircle2, XCircle } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionTag } from "@/components/ui/SectionTag";
 import { socials } from "@/data/profile";
 import { socialIconMap } from "./socialIcons";
 import { cn } from "@/lib/utils";
 
-const EMAILJS_SERVICE_ID  = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!;
-const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!;
-const EMAILJS_PUBLIC_KEY  = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!;
+const EMAILJS_SERVICE_ID  = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY  = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
 type FormStatus = "idle" | "sending" | "sent" | "error";
 
@@ -29,14 +29,23 @@ const accentBorder: Record<string, string> = {
 };
 
 export function Contact() {
+  const t = useT();
   const [status, setStatus] = useState<FormStatus>("idle");
   const [form,   setForm]   = useState({ name: "", email: "", message: "" });
   const [errMsg, setErrMsg] = useState("");
+  const [notice, setNotice] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setStatus("sending");
     setErrMsg("");
+
+    // Without EmailJS settings, hand the message to the visitor's own email app.
+    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+      window.location.href = `mailto:sithijakalhara2@gmail.com?subject=${encodeURIComponent(`Message from ${form.name}`)}&body=${encodeURIComponent(`${form.message}\n\n${form.name}\n${form.email}`)}`;
+      setNotice(true);
+      return;
+    }
+    setStatus("sending");
 
     try {
       await emailjs.send(
@@ -58,7 +67,7 @@ export function Contact() {
 
     } catch (err) {
       console.error("EmailJS error:", err);
-      setErrMsg("Send una na. Kohomawath try karanna.");
+      setErrMsg(t("The message wasn't sent. Try again, or email sithijakalhara2@gmail.com.", "送信できませんでした。もう一度お試しいただくか、sithijakalhara2@gmail.com へご連絡ください。"));
       setStatus("error");
       setTimeout(() => setStatus("idle"), 5000);
     }
@@ -73,16 +82,17 @@ export function Contact() {
 
         <Reveal delay={0.05}>
           <h2 className="mt-8 max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
-            Let&apos;s build something{" "}
-            <span className="text-gradient-violet-cyan">ambitious</span>.
+            {t("Let's build something", "一緒に")}{" "}
+            <span className="text-gradient-violet-cyan">{t("ambitious", "大きなもの")}</span>{t(".", "をつくりましょう。")}
           </h2>
         </Reveal>
 
         <Reveal delay={0.1}>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-dim sm:text-lg">
-            Open to product collaborations, full-stack builds, and anything
-            that mixes serious engineering with creative ambition. Drop a
-            message or reach out directly.
+            {t(
+              "Open to product collaborations, full-stack builds, and anything that mixes serious engineering with creative ambition. Drop a message or reach out directly.",
+              "共同開発、フルスタック開発、採用のご相談など、お気軽にご連絡ください。フォームのほか、各リンクからもお問い合わせいただけます。"
+            )}
           </p>
         </Reveal>
 
@@ -100,13 +110,13 @@ export function Contact() {
               <div className="relative space-y-5">
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <Field
-                    label="Name" id="name" value={form.name}
+                    label={t("Name", "お名前")} id="name" value={form.name}
                     onChange={(v) => setForm((f) => ({ ...f, name: v }))}
-                    placeholder="Your name" required
+                    placeholder={t("Your name", "山田 太郎")} required
                     disabled={status === "sending"}
                   />
                   <Field
-                    label="Email" id="email" type="email" value={form.email}
+                    label={t("Email", "メールアドレス")} id="email" type="email" value={form.email}
                     onChange={(v) => setForm((f) => ({ ...f, email: v }))}
                     placeholder="you@example.com" required
                     disabled={status === "sending"}
@@ -116,17 +126,23 @@ export function Contact() {
                 <div>
                   <label htmlFor="message"
                     className="mb-2 block font-mono text-[11px] uppercase tracking-[0.15em] text-ink-faint">
-                    Message
+                    {t("Message", "メッセージ")}
                   </label>
                   <textarea
                     id="message" required rows={5}
                     value={form.message}
                     disabled={status === "sending"}
                     onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                    placeholder="Tell me about the project..."
+                    placeholder={t("Tell me about the project...", "ご相談内容をお書きください")}
                     className="w-full resize-none rounded-xl border border-panel-border bg-void/60 px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:border-signal-cyan/50 focus:outline-none disabled:opacity-50"
                   />
                 </div>
+
+                {notice && (
+                  <p role="status" className="rounded-lg border border-signal-cyan/30 bg-signal-cyan/10 px-4 py-2.5 text-sm text-ink">
+                    {t("Send the message from the email app that just opened. If nothing opened, write to sithijakalhara2@gmail.com.", "開いたメールアプリから送信してください。開かない場合は sithijakalhara2@gmail.com へご連絡ください。")}
+                  </p>
+                )}
 
                 {/* error banner */}
                 {status === "error" && (
@@ -151,10 +167,10 @@ export function Contact() {
                       : "bg-ink text-void hover:shadow-glow-violet"
                   )}
                 >
-                  {status === "idle"    && (<>Send Message <Send size={15} /></>)}
-                  {status === "sending" && (<>Sending… <Loader2 size={15} className="animate-spin" /></>)}
-                  {status === "sent"    && (<>Message Sent! <CheckCircle2 size={15} /></>)}
-                  {status === "error"   && (<>Try Again <XCircle size={15} /></>)}
+                  {status === "idle"    && (<>{t("Send Message", "送信する")} <Send size={15} /></>)}
+                  {status === "sending" && (<>{t("Sending…", "送信中…")} <Loader2 size={15} className="animate-spin" /></>)}
+                  {status === "sent"    && (<>{t("Message Sent!", "送信しました")} <CheckCircle2 size={15} /></>)}
+                  {status === "error"   && (<>{t("Try Again", "もう一度")} <XCircle size={15} /></>)}
                 </button>
               </div>
             </form>

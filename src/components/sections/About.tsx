@@ -1,13 +1,14 @@
 "use client";
 
+import { useT } from "@/lib/i18n";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionTag } from "@/components/ui/SectionTag";
 import { profile, stats } from "@/data/profile";
-import ProfilePic from "../assist/avatar.png";
+import ProfilePic from "../../../public/sithija-kalhara.jpg";
 
 export function About() {
+  const t = useT();
   return (
     <section id="about" className="relative py-28 lg:py-36">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-panel-border to-transparent" />
@@ -19,9 +20,9 @@ export function About() {
           <div>
             <Reveal delay={0.05}>
               <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
-                Engineering by discipline.{" "}
+                {t("Engineering by discipline.", "本業は開発。")}{" "}
                 <span className="text-ink-dim">
-                  Gaming culture by passion.
+                  {t("Gaming culture by passion.", "情熱はゲーム文化。")}
                 </span>
               </h2>
             </Reveal>
@@ -40,14 +41,13 @@ export function About() {
                   <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-signal-violet via-signal-cyan to-signal-violet opacity-60 blur-sm" />
                   {/* bracket corners */}
                   <div className="relative rounded-2xl border border-panel-border bg-panel overflow-hidden"
-                       style={{ width: 160, height: 180 }}>
+                       style={{ width: 220, height: 250 }}>
                     <Image
                       src={ProfilePic}
-                      alt="Sithija Kalhara"
+                      alt={t("Sithija Kalhara, also known as Mr. Flexy", "シティジャ・カルハーラ(Mr. Flexy)")}
                       fill
-                      className="object-cover object-center"
-                      sizes="160px"
-                      priority
+                      className="object-cover object-[50%_20%]"
+                      sizes="220px"
                     />
                     {/* scan line effect */}
                     <motion.div
@@ -58,7 +58,7 @@ export function About() {
                     {/* status badge */}
                     <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full bg-void/80 border border-panel-border px-2.5 py-1 backdrop-blur-sm">
                       <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-signal-crimson" />
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-ink-faint">Online</span>
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-ink-faint">{t("Online", "オンライン")}</span>
                     </div>
                   </div>
                 </motion.div>
@@ -66,12 +66,12 @@ export function About() {
                 {/* Bio */}
                 <div className="flex-1">
                   <p className="text-base leading-relaxed text-ink-dim sm:text-lg">
-                    {profile.bio}
+                    {t(profile.bio, profile.bioJa)}
                   </p>
                   <div className="mt-5 flex items-start gap-4 rounded-2xl border border-panel-border bg-panel/40 p-5 backdrop-blur-sm">
                     <span className="mt-1 font-mono text-xs text-signal-cyan">{"//"}</span>
                     <p className="font-mono text-sm leading-relaxed text-ink sm:text-base">
-                      {profile.mission}
+                      {t(profile.mission, profile.missionJa)}
                     </p>
                   </div>
                 </div>
@@ -91,7 +91,7 @@ export function About() {
                     {stat.value}
                   </div>
                   <div className="mt-2 font-mono text-[11px] uppercase leading-tight tracking-[0.1em] text-ink-faint">
-                    {stat.label}
+                    {t(stat.label, stat.labelJa)}
                   </div>
                 </div>
               ))}

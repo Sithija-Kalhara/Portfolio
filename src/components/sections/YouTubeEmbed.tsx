@@ -1,8 +1,9 @@
 "use client";
 
+import { useT } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { PlayCircle, Radio, Loader2, AlertCircle } from "lucide-react";
+import { PlayCircle, Radio, Loader2 } from "lucide-react";
 import Image from "next/image";
 
 type VideoData = {
@@ -15,6 +16,7 @@ type VideoData = {
 };
 
 export function YouTubeEmbed() {
+  const t = useT();
   const [data,     setData]     = useState<VideoData | null>(null);
   const [loading,  setLoading]  = useState(true);
   const [playing,  setPlaying]  = useState(false);
@@ -39,7 +41,7 @@ export function YouTubeEmbed() {
         <div className="relative z-10 flex flex-col items-center gap-3">
           <Loader2 size={28} className="animate-spin text-signal-cyan" />
           <span className="font-mono text-[10px] uppercase tracking-widest text-ink-faint">
-            Fetching stream…
+            {t("Fetching stream…", "読み込み中…")}
           </span>
         </div>
       </div>
@@ -59,6 +61,10 @@ export function YouTubeEmbed() {
       <motion.div
         className="relative flex aspect-video cursor-pointer overflow-hidden rounded-xl border border-panel-border bg-void"
         whileHover="hover"
+        role="button"
+        tabIndex={0}
+        aria-label={`${t("Play", "再生")}: ${data.title}`}
+        onKeyDown={(e) => e.key === "Enter" && setPlaying(true)}
         onClick={() => setPlaying(true)}
       >
         {/* thumbnail */}
@@ -86,7 +92,7 @@ export function YouTubeEmbed() {
           >
             <span className="h-1.5 w-1.5 rounded-full bg-white" />
             <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-white">
-              Live
+              {t("Live", "配信中")}
             </span>
           </motion.div>
         )}
@@ -95,7 +101,7 @@ export function YouTubeEmbed() {
         {data.type === "video" && (
           <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-md bg-panel/90 px-2.5 py-1 border border-panel-border">
             <span className="font-mono text-[10px] uppercase tracking-widest text-ink-dim">
-              Latest
+              {t("Latest", "最新")}
             </span>
           </div>
         )}
@@ -162,6 +168,7 @@ export function YouTubeEmbed() {
 
 // ── Fallback when API key not set yet ─────────────────────────────────────────
 function FallbackThumbnail() {
+  const t = useT();
   return (
     <a
       href="https://www.youtube.com/@mrflexy1"
@@ -170,12 +177,6 @@ function FallbackThumbnail() {
       className="group relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-panel-border bg-void"
     >
       <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-40" />
-      <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-md bg-signal-crimson/90 px-2 py-1">
-        <span className="h-1.5 w-1.5 rounded-full bg-white" />
-        <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-white">
-          Live
-        </span>
-      </div>
       <motion.div
         whileHover={{ scale: 1.08 }}
         transition={{ duration: 0.3 }}
@@ -185,9 +186,8 @@ function FallbackThumbnail() {
       </motion.div>
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-void/90 to-transparent p-3">
         <div className="flex items-center gap-2">
-          <AlertCircle size={12} className="text-signal-crimson" />
           <span className="font-mono text-[10px] text-ink-faint">
-            Add YOUTUBE_API_KEY to .env.local to enable smart embed
+            {t("Watch the channel on YouTube", "YouTubeでチャンネルを見る")}
           </span>
         </div>
       </div>

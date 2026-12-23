@@ -1,23 +1,24 @@
 "use client";
 
+import { useLang, useT } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Youtube, Radio, Users } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionTag } from "@/components/ui/SectionTag";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { YouTubeEmbed } from "./YouTubeEmbed";
 
 // ── Static channel info ───────────────────────────────────────────────────────
 const CHANNEL_STATS = [
-  { label: "Platform",  value: "YouTube",    link: "https://www.youtube.com/@mrflexy1" },
-  { label: "Username",  value: "@mrflexy1",  link: "https://www.youtube.com/@mrflexy1" },
-  { label: "TikTok",   value: "@mr._.flexy", link: "https://www.tiktok.com/@mr._.flexy" },
-  { label: "Status",   value: "STATUS",      dynamic: true },
+  { label: "Platform", ja: "媒体",  value: "YouTube",    link: "https://www.youtube.com/@mrflexy1" },
+  { label: "Username", ja: "ユーザー名",  value: "@mrflexy1",  link: "https://www.youtube.com/@mrflexy1" },
+  { label: "TikTok", ja: "TikTok",   value: "@mr._.flexy", link: "https://www.tiktok.com/@mr._.flexy" },
+  { label: "Status", ja: "状態",   value: "STATUS",      dynamic: true },
 ] as const;
 
 // ── Live status badge ─────────────────────────────────────────────────────────
 function LiveStatusBadge() {
+  const t = useT();
   const [isLive, setIsLive] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -30,7 +31,7 @@ function LiveStatusBadge() {
   if (isLive === null) {
     return (
       <span className="font-display text-sm font-semibold text-ink-faint sm:text-base animate-pulse">
-        Checking…
+        {t("Checking…", "確認中…")}
       </span>
     );
   }
@@ -43,20 +44,22 @@ function LiveStatusBadge() {
         className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-signal-crimson sm:text-base"
       >
         <span className="h-2 w-2 rounded-full bg-signal-crimson" />
-        ON AIR
+        {t("ON AIR", "配信中")}
       </motion.span>
     );
   }
 
   return (
     <span className="font-display text-sm font-semibold text-ink-faint sm:text-base">
-      OFF AIR
+      {t("OFF AIR", "オフライン")}
     </span>
   );
 }
 
 // ── Main section ──────────────────────────────────────────────────────────────
 export function StreamSection() {
+  const t = useT();
+  const lang = useLang();
   return (
     <section id="stream" className="relative py-28 lg:py-36">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-panel-border to-transparent" />
@@ -67,7 +70,7 @@ export function StreamSection() {
 
         <Reveal delay={0.05}>
           <h2 className="mt-8 max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl">
-            Off the keyboard, behind the mic.
+            {t("Off the keyboard, behind the mic.", "キーボードを離れて、マイクの前へ。")}
           </h2>
         </Reveal>
 
@@ -90,7 +93,7 @@ export function StreamSection() {
                     <span className="h-2 w-2 animate-pulse-dot rounded-full bg-signal-crimson" />
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-signal-crimson">
-                    Live Now · Stream Persona
+                    {t("Stream Persona", "配信者として")}
                   </span>
                 </div>
 
@@ -98,9 +101,10 @@ export function StreamSection() {
                   Mr. Flexy
                 </h3>
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-dim sm:text-base">
-                  Gaming content creator and live streamer, bringing the same
-                  intensity from production codebases to competitive
-                  gameplay. Real-time systems, real-time reactions.
+                  {t(
+                    "Mr. Flexy is me, Sithija Kalhara: gaming content creator and live streamer, bringing the same intensity from production codebases to competitive gameplay. Real-time systems, real-time reactions.",
+                    "Mr. Flexyは、私シティジャ・カルハーラの配信者名です。開発と同じ熱量で、ゲーム動画とライブ配信に取り組んでいます。"
+                  )}
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
@@ -108,7 +112,7 @@ export function StreamSection() {
                     href="https://www.youtube.com/@mrflexy1"
                     icon={<Youtube size={16} />}
                   >
-                    Watch on YouTube
+                    {t("Watch on YouTube", "YouTubeで見る")}
                   </MagneticButton>
 
                   {/* TikTok button */}
@@ -121,8 +125,14 @@ export function StreamSection() {
                       </svg>
                     }
                   >
-                    Follow on TikTok
+                    {t("Follow on TikTok", "TikTokでフォロー")}
                   </MagneticButton>
+                  <a
+                    href={lang === "ja" ? "/ja/mr-flexy" : "/mr-flexy"}
+                    className="self-center px-2 py-2 font-mono text-[12px] text-ink-dim underline underline-offset-4 transition-colors hover:text-signal-cyan"
+                  >
+                    {t("Who is Mr. Flexy?", "Mr. Flexyとは?")}
+                  </a>
                 </div>
 
                 {/* ── Stats grid ── */}
@@ -130,7 +140,7 @@ export function StreamSection() {
                   {CHANNEL_STATS.map((stat) => (
                     <div key={stat.label}>
                       <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint">
-                        {stat.label}
+                        {t(stat.label, stat.ja)}
                       </div>
                       <div className="mt-1.5">
                         {"dynamic" in stat && stat.dynamic ? (
@@ -164,16 +174,20 @@ export function StreamSection() {
                 <div className="flex items-center gap-4 rounded-xl border border-panel-border bg-void/60 p-4">
                   <Radio size={18} className="shrink-0 text-signal-cyan" />
                   <p className="font-mono text-xs leading-relaxed text-ink-dim">
-                    Live gameplay sessions blended with dev commentary —
-                    where the build process becomes the show.
+                    {t(
+                      "Live gameplay sessions blended with dev commentary — where the build process becomes the show.",
+                      "ゲーム実況に開発の話を交えたライブ配信。ものづくりの過程もお見せします。"
+                    )}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-4 rounded-xl border border-panel-border bg-void/60 p-4">
                   <Users size={18} className="shrink-0 text-signal-violet-light" />
                   <p className="font-mono text-xs leading-relaxed text-ink-dim">
-                    Growing a community around gaming tech, real systems, and
-                    honest creative process.
+                    {t(
+                      "Growing a community around gaming tech, real systems, and honest creative process.",
+                      "ゲーム技術とものづくりを楽しむコミュニティを育てています。"
+                    )}
                   </p>
                 </div>
               </div>

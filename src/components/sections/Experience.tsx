@@ -1,9 +1,9 @@
 "use client";
 
+import { useLang, useT } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { GraduationCap, Briefcase, Rocket, Trophy } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionTag } from "@/components/ui/SectionTag";
 import { timeline, type TimelineItem } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -13,28 +13,34 @@ const typeConfig = {
     accent: "text-signal-cyan border-signal-cyan/50 bg-signal-cyan/10",
     line: "bg-signal-cyan",
     label: "Education",
+    ja: "学歴",
   },
   work: {
     icon: Briefcase,
     accent: "text-signal-violet-light border-signal-violet/50 bg-signal-violet/10",
     line: "bg-signal-violet",
     label: "Work",
+    ja: "仕事",
   },
   project: {
     icon: Rocket,
     accent: "text-emerald-400 border-emerald-400/50 bg-emerald-400/10",
     line: "bg-emerald-400",
     label: "Project",
+    ja: "制作",
   },
   milestone: {
     icon: Trophy,
     accent: "text-signal-crimson border-signal-crimson/50 bg-signal-crimson/10",
     line: "bg-signal-crimson",
     label: "Milestone",
+    ja: "節目",
   },
 };
 
 function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
+  const t = useT();
+  const lang = useLang();
   const config = typeConfig[item.type];
   const Icon = config.icon;
 
@@ -72,16 +78,16 @@ function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
-                  {item.title}
+                  {item.title[lang]}
                 </h3>
                 {item.current && (
                   <span className="rounded-full border border-signal-cyan/40 bg-signal-cyan/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-signal-cyan">
-                    Current
+                    {t("Current", "現在")}
                   </span>
                 )}
               </div>
               <p className="mt-0.5 font-mono text-[11px] text-ink-faint">
-                {item.org}
+                {item.org[lang]}
               </p>
             </div>
             <div className="flex flex-col items-end gap-1">
@@ -92,13 +98,13 @@ function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
                 "rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider",
                 config.accent
               )}>
-                {config.label}
+                {t(config.label, config.ja)}
               </span>
             </div>
           </div>
 
           <p className="mt-3 text-sm leading-relaxed text-ink-dim">
-            {item.description}
+            {item.description[lang]}
           </p>
 
           {item.tags && (
@@ -120,6 +126,7 @@ function TimelineCard({ item, index }: { item: TimelineItem; index: number }) {
 }
 
 export function Experience() {
+  const t = useT();
   return (
     <section id="experience" className="relative py-28 lg:py-36">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-panel-border to-transparent" />
@@ -127,13 +134,13 @@ export function Experience() {
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal delay={0.05}>
           <h2 className="mt-8 max-w-xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-            The journey so far.
+            {t("The journey so far.", "これまでの歩み。")}
           </h2>
         </Reveal>
 
         <div className="mt-12 max-w-3xl">
           {timeline.map((item, index) => (
-            <TimelineCard key={`${item.year}-${item.title}`} item={item} index={index} />
+            <TimelineCard key={`${item.year}-${item.title.en}`} item={item} index={index} />
           ))}
         </div>
       </div>

@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Space Grotesk Variable", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Inter Variable", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "Zen Kaku Gothic New", "Hiragino Sans", monospace;
 }
 
 * {

@@ -1,9 +1,9 @@
 "use client";
 
+import { useT } from "@/lib/i18n";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionTag } from "@/components/ui/SectionTag";
 import { TechCard } from "./TechCard";
 import { techStack, techCategories } from "@/data/profile";
 import { cn } from "@/lib/utils";
@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 type CategoryKey = (typeof techCategories)[number]["key"] | "all";
 
 export function TechGrid() {
+  const t = useT();
   const [active, setActive] = useState<CategoryKey>("all");
 
   const filtered =
@@ -28,7 +29,7 @@ export function TechGrid() {
         <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <Reveal delay={0.05}>
             <h2 className="max-w-xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-              The console behind every build.
+              {t("The console behind every build.", "すべての制作を支える技術。")}
             </h2>
           </Reveal>
 
@@ -47,8 +48,8 @@ export function TechGrid() {
                     )}
                   >
                     {key === "all"
-                      ? "All"
-                      : techCategories.find((c) => c.key === key)?.label}
+                      ? t("All", "すべて")
+                      : techCategories.filter((c) => c.key === key).map((c) => t(c.label, c.labelJa))}
                   </button>
                 )
               )}

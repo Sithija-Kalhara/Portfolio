@@ -1,160 +1,172 @@
+import type { Lang } from "./site";
+
+type T = Record<Lang, string>;
+
 export type Project = {
   id: string;
   name: string;
-  tagline: string;
-  description: string;
-  status: "active" | "live" | "building" | "planning";
-  type: "platform" | "portfolio" | "streaming" | "travel" | "tool";
+  year: string;
+  status: T;
+  kind: "active" | "live" | "building";
+  featured?: boolean;
+  tagline: T;
+  description: T;
+  points: Record<Lang, string[]>;
+  stack: string[];
+  /** Leave out links to private repos: visitors get a 404. */
   url?: string;
   github?: string;
-  stack: string[];
-  highlights: string[];
-  year: string;
-  featured: boolean;
 };
 
 export const projects: Project[] = [
   {
     id: "eyerone",
-    name: "Eyerone",
-    tagline: "One Digital Vision for the Future",
-    description:
-      "A full-scale social media and live streaming platform built entirely solo. Features real-time HLS streaming, a TikTok-style gift system with animations, EyeCoin virtual currency powered by Stripe, passkey authentication, 2FA, and Flicks (short-form video). Architected on Cloudflare's edge infrastructure.",
-    status: "active",
-    type: "platform",
-    url: "https://eyerone.com",
-    stack: ["Next.js", "Node.js", "MongoDB", "Cloudflare R2", "Express", "Stripe", "HLS"],
-    highlights: [
-      "Solo full-stack build — 100% by Sithija",
-      "Live streaming with HLS + Cloudflare R2",
-      "EyeCoin payment system via Stripe",
-      "TikTok-style gift animations (50 gifts, 5 tiers)",
-      "Passkey auth + email 2FA",
-      "Flicks — short video feed",
-    ],
-    year: "2023–Present",
+    kind: "active",
     featured: true,
+    name: "Eyerone",
+    year: "2023–",
+    status: { en: "Coming 2027", ja: "2027年公開予定" },
+    tagline: {
+      en: "A social and live-streaming platform for gamers and creators",
+      ja: "ゲーマーとクリエイターのためのSNS・ライブ配信プラットフォーム",
+    },
+    description: {
+      en: "Posts, short videos, live streams, chats and communities in one place. I founded it and have built all of it myself, from the database to the gift animations.",
+      ja: "投稿、ショート動画、ライブ配信、チャット、コミュニティをひとつにまとめたサービスです。創業者として、データベースからギフトの演出まで、すべて一人で開発しています。",
+    },
+    points: {
+      en: [
+        "Live streaming: HLS segments stored on and served from Cloudflare R2",
+        "Payments: coin purchases through Stripe, credited exactly once even when webhooks repeat",
+        "Sign-in: passkeys, with two-factor codes by app or email",
+        "Gifts: 50 animated gifts in five tiers, validated on the server",
+        "Flicks: a feed of short videos",
+      ],
+      ja: [
+        "ライブ配信:HLSセグメントをCloudflare R2に保存して配信",
+        "決済:Stripeでコインを購入。Webhookが重複しても付与は必ず一度だけ",
+        "ログイン:パスキーに加え、アプリまたはメールによる二段階認証",
+        "ギフト:5段階・50種類のアニメーションギフトをサーバー側で検証",
+        "Flicks:ショート動画のフィード",
+      ],
+    },
+    stack: ["Next.js", "Node.js", "Express", "MongoDB", "Cloudflare R2", "Stripe", "HLS"],
+    url: "https://www.eyerone.com",
   },
   {
     id: "cartoonlk",
+    kind: "live",
     name: "CartoonLK",
-    tagline: "Sri Lankan streaming destination",
-    description:
-      "A video streaming platform focused on Sri Lankan content. Built with a modern stack, featuring a clean UI for browsing and watching content online.",
-    status: "live",
-    type: "streaming",
+    year: "2022–",
+    status: { en: "Live", ja: "公開中" },
+    tagline: { en: "Sinhala-language cartoon streaming", ja: "シンハラ語アニメの配信サイト" },
+    description: {
+      en: "A streaming site for Sinhala-dubbed cartoons, with accounts, watch history, favourites and a streaming service I wrote for it. I run it non-commercially.",
+      ja: "シンハラ語吹き替えアニメの配信サイトです。アカウント、視聴履歴、お気に入り機能と、独自に開発した動画配信サービスを備えています。非営利で運営しています。",
+    },
+    points: {
+      en: ["Custom video player and streaming server", "Browse by series, country, year and category", "User accounts with email verification"],
+      ja: ["独自の動画プレーヤーと配信サーバー", "シリーズ・国・年・カテゴリーで検索", "メール認証つきのユーザーアカウント"],
+    },
+    stack: ["React", "Node.js", "Express", "MongoDB", "Cloudflare"],
     url: "https://cartoonlk.com",
-    stack: ["React", "Node.js", "MongoDB", "Express"],
-    highlights: [
-      "Video streaming platform",
-      "Sri Lankan content focus",
-      "Custom video player",
-      "Content management system",
-    ],
-    year: "2022–Present",
-    featured: false,
-  },
-  {
-    id: "zeylonjourney",
-    name: "ZeylonJourney",
-    tagline: "Explore Sri Lanka differently",
-    description:
-      "A travel and tourism platform showcasing Sri Lanka's destinations, culture, and experiences. Designed to help travelers discover and plan trips across the island.",
-    status: "live",
-    type: "travel",
-    url: "https://zeylonjourney.com",
-    stack: ["Next.js", "Tailwind CSS", "MongoDB"],
-    highlights: [
-      "Travel destination guides",
-      "Sri Lanka tourism focus",
-      "Interactive location browsing",
-      "Clean, mobile-first design",
-    ],
-    year: "2023",
-    featured: false,
   },
   {
     id: "hesh-lankan-mart",
+    kind: "building",
     name: "Hesh Lankan Mart",
-    tagline: "Sri Lankan groceries, delivered in Malaysia",
-    description:
-      "A full e-commerce store selling Sri Lankan grocery items to customers in Malaysia (MYR pricing). Separate Express REST API and Next.js frontend, a 4-step bank-transfer checkout with receipt upload to Cloudflare R2, and a full admin dashboard for products, offers, orders and receipt verification.",
-    status: "building",
-    type: "platform",
-    stack: ["Next.js", "Express", "MongoDB", "JWT", "Cloudflare R2", "Nodemailer"],
-    highlights: [
-      "4-step checkout with receipt upload to R2",
-      "Admin dashboard — RBAC, inventory, receipt approval",
-      "Sales reports with chart + CSV export",
-      "Email notifications on order status changes",
-    ],
     year: "2026",
-    featured: false,
+    status: { en: "In development", ja: "開発中" },
+    tagline: { en: "Sri Lankan groceries for customers in Malaysia", ja: "マレーシア向けスリランカ食料品のネットショップ" },
+    description: {
+      en: "An online shop with a Next.js storefront and a separate Express API. Customers pay by bank transfer and upload the receipt, and staff approve it from the admin dashboard.",
+      ja: "Next.jsのストアと独立したExpress APIで構成したネットショップです。お客様は銀行振込の控えをアップロードし、スタッフが管理画面で承認します。",
+    },
+    points: {
+      en: ["Four-step checkout with receipt upload", "Admin dashboard for stock, offers, orders and receipts", "Sales reports with CSV export"],
+      ja: ["控えのアップロードを含む4ステップの購入手続き", "在庫・特典・注文・控えを扱う管理画面", "CSV出力に対応した売上レポート"],
+    },
+    stack: ["Next.js", "Express", "MongoDB", "Cloudflare"],
+  },
+  {
+    id: "air-music",
+    kind: "live",
+    name: "Air Music Player Controller",
+    year: "2026",
+    status: { en: "Team project", ja: "チーム制作" },
+    tagline: { en: "Control your music with hand gestures", ja: "手のジェスチャーで音楽を操作" },
+    description: {
+      en: "A desktop app that watches your hand through the webcam. Hold up an open palm to play or pause, swipe to change track, pinch to set the volume and make a fist to mute. Built by a team of two.",
+      ja: "ウェブカメラで手の動きを読み取るデスクトップアプリです。手のひらで再生・一時停止、スワイプで曲送り、つまむ動作で音量調整、握ってミュート。2人チームで制作しました。",
+    },
+    points: {
+      en: ["Hand tracking with MediaPipe", "Ignores the return movement after a swipe, so one swipe changes one track", "On-screen feedback for every gesture"],
+      ja: ["MediaPipeによるハンドトラッキング", "スワイプ後の戻り動作を無視し、誤操作を防止", "ジェスチャーごとに画面上で反応を表示"],
+    },
+    stack: ["Python", "MediaPipe", "OpenCV"],
   },
   {
     id: "jarvis",
+    kind: "building",
     name: "J.A.R.V.I.S.",
-    tagline: "Voice-controlled AI desktop assistant",
-    description:
-      "A wake-word activated desktop assistant in Python. Understands voice commands through a local LLM (Ollama), talks back with text-to-speech, and controls the PC — apps, files, volume, screenshots and system status.",
-    status: "building",
-    type: "tool",
-    github: "https://github.com/Sithija-Kalhara/jarvis",
-    stack: ["Python", "Ollama", "SpeechRecognition", "pyttsx3", "Tkinter", "Flask"],
-    highlights: [
-      "Wake-word voice activation",
-      "Local LLM reasoning via Ollama",
-      "PC control — apps, files, volume, screenshots",
-    ],
     year: "2026",
-    featured: false,
+    status: { en: "In development", ja: "開発中" },
+    tagline: { en: "A voice assistant for the desktop", ja: "デスクトップ用の音声アシスタント" },
+    description: {
+      en: "Say the wake word and ask. It understands speech through a language model running on the PC itself, answers out loud, and can open apps, find files and change the volume.",
+      ja: "ウェイクワードで起動し、話しかけて使います。PC上で動く言語モデルが音声を理解して声で返答し、アプリの起動、ファイル検索、音量調整などを行います。",
+    },
+    points: {
+      en: ["Wake-word activation", "Runs its language model locally with Ollama", "Controls apps, files, volume and screenshots"],
+      ja: ["ウェイクワードで起動", "Ollamaを使い、言語モデルをローカルで実行", "アプリ、ファイル、音量、スクリーンショットを操作"],
+    },
+    stack: ["Python", "Ollama", "Tkinter"],
   },
   {
     id: "hologram",
+    kind: "live",
     name: "Gesture 3D Hologram",
-    tagline: "Control a 3D hologram with your hands",
-    description:
-      "A browser-based interactive hologram driven entirely by hand gestures. MediaPipe tracks the hand through the webcam in real time, and Three.js renders a reactive wireframe hologram that responds to your movements — no controller needed.",
-    status: "live",
-    type: "tool",
-    github: "https://github.com/Sithija-Kalhara/Gesture-Controlled-Interactive-3D-Hologram-Interface",
-    stack: ["Three.js", "MediaPipe Hands", "JavaScript", "WebGL"],
-    highlights: [
-      "Real-time webcam hand tracking",
-      "Gesture-driven 3D interaction",
-      "Runs fully in the browser",
-    ],
     year: "2026",
-    featured: false,
+    status: { en: "Open source", ja: "オープンソース" },
+    tagline: { en: "Turn a 3D model with your hand, in the browser", ja: "ブラウザ上の3Dモデルを手で動かす" },
+    description: {
+      en: "A wireframe hologram that follows your hand through the webcam. Everything runs in the browser, with nothing to install.",
+      ja: "ウェブカメラを通して手の動きに追従するワイヤーフレームのホログラムです。すべてブラウザ上で動作し、インストールは不要です。",
+    },
+    points: {
+      en: ["Real-time hand tracking", "3D rendering with Three.js"],
+      ja: ["リアルタイムのハンドトラッキング", "Three.jsによる3D描画"],
+    },
+    stack: ["JavaScript", "Three.js", "MediaPipe"],
+    github: "https://github.com/Sithija-Kalhara/Gesture-Controlled-Interactive-3D-Hologram-Interface",
   },
   {
     id: "mrflexy",
-    name: "Mr. Flexy",
-    tagline: "Gaming content & live streaming brand",
-    description:
-      "Gaming content creator brand across YouTube, TikTok, and Facebook. Producing bilingual (Sinhala + English) gameplay content, live streams, and gaming commentary since 2019.",
-    status: "live",
-    type: "streaming",
-    url: "https://www.youtube.com/@mrflexy1",
-    stack: ["OBS Studio", "After Effects", "YouTube", "TikTok", "Facebook Live"],
-    highlights: [
-      "TikTok — @mr._.flexy",
-      "YouTube gaming channel — @mrflexy1",
-      "Bilingual content (Sinhala + English)",
-      "Apex Legends, Free Fire, CoC, car games",
-      "Live streaming since 2019",
-    ],
-    year: "2019–Present",
+    kind: "live",
     featured: true,
+    name: "Mr. Flexy",
+    year: "2019–",
+    status: { en: "Live", ja: "活動中" },
+    tagline: { en: "Sithija Kalhara's gaming channel", ja: "シティジャ・カルハーラのゲームチャンネル" },
+    description: {
+      en: "Mr. Flexy is Sithija's gaming name. Gameplay videos and live streams in Sinhala and English on YouTube, TikTok and Facebook since 2019.",
+      ja: "Mr. Flexyはシティジャの配信者名です。2019年から、シンハラ語と英語のゲーム動画・ライブ配信をYouTube、TikTok、Facebookで公開しています。",
+    },
+    points: {
+      en: ["YouTube: @mrflexy1", "TikTok: @mr._.flexy", "Bilingual content (Sinhala + English)"],
+      ja: ["YouTube:@mrflexy1", "TikTok:@mr._.flexy", "シンハラ語と英語のバイリンガル配信"],
+    },
+    stack: ["OBS Studio", "After Effects", "YouTube", "TikTok"],
+    url: "https://www.youtube.com/@mrflexy1",
   },
 ];
 
 export type TimelineItem = {
   year: string;
-  title: string;
-  org: string;
+  title: T;
+  org: T;
   type: "education" | "work" | "project" | "milestone";
-  description: string;
+  description: T;
   tags?: string[];
   current?: boolean;
 };
@@ -162,71 +174,134 @@ export type TimelineItem = {
 export const timeline: TimelineItem[] = [
   {
     year: "2026–Present",
-    title: "AI Student",
-    org: "Chuo College of AI, Japan",
+    title: {
+      en: "AI Student",
+      ja: "AI学生",
+    },
+    org: {
+      en: "Chuo College of AI, Japan",
+      ja: "中央AI専門学校",
+    },
     type: "education",
     description:
-      "Studying artificial intelligence and machine learning at Chuo College of AI in Oyama, Tochigi, Japan. Combining formal AI education with active full-stack development.",
+      {
+      en: "Studying artificial intelligence and machine learning at Chuo College of AI in Oyama, Tochigi, Japan. Combining formal AI education with active full-stack development.",
+      ja: "栃木県小山市の中央AI専門学校で、AIと機械学習を学んでいます。学校での学習と並行して、フルスタック開発も続けています。",
+    },
     tags: ["AI", "Machine Learning", "Japan"],
     current: true,
   },
   {
     year: "2023–Present",
-    title: "Founder & Full-Stack Developer",
-    org: "Eyerone",
+    title: {
+      en: "Founder & Full-Stack Developer",
+      ja: "創業者・フルスタック開発者",
+    },
+    org: {
+      en: "Eyerone",
+      ja: "Eyerone",
+    },
     type: "work",
     description:
-      "Founded and solely built Eyerone — a full social media and live streaming platform. Handling everything from architecture design to deployment, payments, and real-time streaming infrastructure.",
+      {
+      en: "Founded and solely built Eyerone — a full social media and live streaming platform. Handling everything from architecture design to deployment, payments, and real-time streaming infrastructure.",
+      ja: "SNS・ライブ配信プラットフォーム「Eyerone」を創業し、一人で開発。設計からデプロイ、決済、リアルタイム配信の基盤まで、すべてを担当しています。",
+    },
     tags: ["Next.js", "Node.js", "Cloudflare", "Stripe", "HLS"],
     current: true,
   },
   {
     year: "2024",
-    title: "Portfolio Launch",
-    org: "sithijakalhara.com",
+    title: {
+      en: "Portfolio Launch",
+      ja: "ポートフォリオ公開",
+    },
+    org: {
+      en: "sithijakalhara.com",
+      ja: "sithijakalhara.com",
+    },
     type: "project",
     description:
-      "Launched a cinematic personal portfolio with 3D Three.js scene, NEXUS AI assistant, YouTube live integration, and full technical SEO (JSON-LD, sitemap, dynamic OG images).",
+      {
+      en: "Launched a cinematic personal portfolio with 3D Three.js scene, NEXUS AI assistant, YouTube live integration, and full technical SEO (JSON-LD, sitemap, dynamic OG images).",
+      ja: "Three.jsの3Dシーン、AIアシスタントNEXUS、YouTube連携、SEO対策を備えたポートフォリオを公開。",
+    },
     tags: ["Three.js", "Next.js", "AI", "SEO"],
     current: false,
   },
   {
     year: "2023",
-    title: "Full-Stack Developer",
-    org: "Freelance & Personal Projects",
+    title: {
+      en: "Full-Stack Developer",
+      ja: "フルスタック開発者",
+    },
+    org: {
+      en: "Freelance & Personal Projects",
+      ja: "フリーランス・個人開発",
+    },
     type: "work",
     description:
-      "Expanded into freelance full-stack development — scaling CartoonLK (streaming platform, started 2022) and building ZeylonJourney (travel site). Deepened expertise in MongoDB, Express, and Cloudflare infrastructure.",
+      {
+      en: "Expanded into freelance full-stack development — scaling CartoonLK (streaming platform, started 2022). Deepened expertise in MongoDB, Express, and Cloudflare infrastructure.",
+      ja: "フリーランスとして活動の幅を広げ、2022年に始めた配信サイトCartoonLKを拡張。MongoDB、Express、Cloudflareの知識を深めました。",
+    },
     tags: ["React", "MongoDB", "Express", "Cloudflare"],
     current: false,
   },
   {
     year: "2022",
-    title: "UI/UX Designer",
-    org: "Self-directed",
+    title: {
+      en: "UI/UX Designer",
+      ja: "UI/UXデザイナー",
+    },
+    org: {
+      en: "Self-directed",
+      ja: "独学",
+    },
     type: "milestone",
     description:
-      "Developed strong UI/UX design skills using Figma. Started combining design thinking with engineering to build visually polished, performance-optimized web applications.",
+      {
+      en: "Developed strong UI/UX design skills using Figma. Started combining design thinking with engineering to build visually polished, performance-optimized web applications.",
+      ja: "Figmaを使ったUI/UXデザインを習得。デザインの考え方と開発を組み合わせ、見た目と性能を両立したWebアプリを作り始めました。",
+    },
     tags: ["Figma", "UI/UX", "Design Systems"],
     current: false,
   },
   {
     year: "2019",
-    title: "Gaming Content Creator",
-    org: "Mr. Flexy — YouTube & TikTok",
+    title: {
+      en: "Gaming Content Creator",
+      ja: "ゲームコンテンツクリエイター",
+    },
+    org: {
+      en: "Mr. Flexy — YouTube & TikTok",
+      ja: "Mr. Flexy(YouTube・TikTok)",
+    },
     type: "milestone",
     description:
-      "Launched the Mr. Flexy gaming brand on YouTube and TikTok. Started with Apex Legends and Free Fire content, growing a bilingual community. Simultaneously began self-teaching web development.",
+      {
+      en: "Launched the Mr. Flexy gaming brand on YouTube and TikTok. Started with Apex Legends and Free Fire content, growing a bilingual community. Simultaneously began self-teaching web development.",
+      ja: "YouTubeとTikTokでゲームブランド「Mr. Flexy」を開始。Apex LegendsとFree Fireから始め、シンハラ語と英語のコミュニティを育ててきました。同時にWeb開発の独学も開始。",
+    },
     tags: ["YouTube", "TikTok", "Gaming", "Content Creation"],
     current: true,
   },
   {
     year: "2019",
-    title: "Started Coding",
-    org: "Self-taught",
+    title: {
+      en: "Started Coding",
+      ja: "プログラミング開始",
+    },
+    org: {
+      en: "Self-taught",
+      ja: "独学",
+    },
     type: "milestone",
     description:
-      "Began the self-taught coding journey with HTML, CSS, and JavaScript. Driven by a passion for building things, rapidly progressed to React, Node.js, and beyond.",
+      {
+      en: "Began the self-taught coding journey with HTML, CSS, and JavaScript. Driven by a passion for building things, rapidly progressed to React, Node.js, and beyond.",
+      ja: "HTML、CSS、JavaScriptから独学を開始。作ることへの情熱を原動力に、React、Node.jsへと進みました。",
+    },
     tags: ["HTML", "CSS", "JavaScript", "Self-taught"],
     current: false,
   },

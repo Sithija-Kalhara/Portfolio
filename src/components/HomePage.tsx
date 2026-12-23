@@ -1,22 +1,24 @@
-import { Navbar } from "@/components/sections/Navbar";
-import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
-import { TechGrid } from "@/components/sections/TechGrid";
-import { Projects } from "@/components/sections/Projects";
+import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
 import { Focus } from "@/components/sections/Focus";
-import { GitHubStats } from "@/components/sections/GitHubStats";
-import { StreamSection } from "@/components/sections/StreamSection";
-import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { StructuredData } from "@/components/seo/StructuredData";
+import { GitHubStats } from "@/components/sections/GitHubStats";
+import { Hero } from "@/components/sections/Hero";
+import { Navbar } from "@/components/sections/Navbar";
 import { NEXUSChat } from "@/components/sections/NEXUSChat";
+import { Projects } from "@/components/sections/Projects";
+import { StreamSection } from "@/components/sections/StreamSection";
+import { TechGrid } from "@/components/sections/TechGrid";
+import { Writing } from "@/components/sections/Writing";
+import { StructuredData } from "@/components/StructuredData";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import type { Lang } from "@/data/site";
 
-export default function Home() {
+export function HomePage({ lang }: { lang: Lang }) {
   return (
     <>
-      <StructuredData />
+      <StructuredData lang={lang} />
       <ScrollProgress />
       <Navbar />
       <main className="relative">
@@ -28,6 +30,7 @@ export default function Home() {
         <Focus />
         <GitHubStats />
         <StreamSection />
+        <Writing lang={lang} />
         <Contact />
       </main>
       <Footer />

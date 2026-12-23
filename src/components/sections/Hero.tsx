@@ -1,5 +1,6 @@
 "use client";
 
+import { useLang, useT } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Github, ChevronDown, FileText } from "lucide-react";
 import { HeroSceneCanvas } from "@/components/three/HeroSceneCanvas";
@@ -8,6 +9,8 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 import { profile } from "@/data/profile";
 
 export function Hero() {
+  const t = useT();
+  const lang = useLang();
   return (
     <section
       id="top"
@@ -28,7 +31,7 @@ export function Hero() {
             className="inline-flex items-center gap-2.5 rounded-full border border-panel-border bg-panel/60 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-ink-dim backdrop-blur-sm"
           >
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-signal-crimson" />
-            Available for select projects
+            {t("Available for select projects", "お仕事のご相談を受付中")}
           </motion.div>
 
           <motion.h1
@@ -51,7 +54,7 @@ export function Hero() {
             className="mt-5 flex h-8 items-center font-mono text-base text-signal-cyan sm:text-lg"
           >
             <span className="mr-2 text-ink-faint">{">"}</span>
-            <TypewriterRoles roles={profile.roles} />
+            <TypewriterRoles roles={lang === "ja" ? profile.rolesJa : profile.roles} />
           </motion.div>
 
           <motion.p
@@ -60,10 +63,16 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
             className="mt-6 max-w-xl text-balance text-base leading-relaxed text-ink-dim sm:text-lg"
           >
-            Founder of{" "}
-            <span className="font-medium text-ink">Eyerone</span> — building
-            scalable platforms and interactive 3D applications where
-            high-performance engineering meets gaming culture.
+            {lang === "ja" ? (
+              <><span className="font-medium text-ink">Eyerone</span>創業者、シティジャ・カルハーラ。ゲーム文化と高性能なエンジニアリングが出会う、拡張性のあるプラットフォームとインタラクティブな3Dアプリを開発しています。</>
+            ) : (
+              <>
+                Founder of{" "}
+                <span className="font-medium text-ink">Eyerone</span> — building
+                scalable platforms and interactive 3D applications where
+                high-performance engineering meets gaming culture.
+              </>
+            )}
           </motion.p>
 
           <motion.div
@@ -77,22 +86,24 @@ export function Hero() {
               external={false}
               icon={<ArrowUpRight size={16} />}
             >
-              Start a Project
+              {t("Start a Project", "プロジェクトを相談")}
             </MagneticButton>
             <MagneticButton
               href="https://github.com/Sithija-Kalhara"
               variant="secondary"
               icon={<Github size={16} />}
             >
-              View GitHub
+              {t("View GitHub", "GitHubを見る")}
             </MagneticButton>
             {profile.resumeUrl && (
               <MagneticButton
                 href={profile.resumeUrl}
+                external={false}
+                download="Sithija-Kalhara-Resume.pdf"
                 variant="secondary"
                 icon={<FileText size={16} />}
               >
-                Resume
+                {t("Resume", "履歴書(英語)")}
               </MagneticButton>
             )}
           </motion.div>
@@ -103,9 +114,9 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.6 }}
             className="mt-14 flex max-w-md items-center gap-6 border-t border-panel-border pt-6 font-mono text-[11px] uppercase tracking-[0.15em] text-ink-faint"
           >
-            <span>{profile.location}</span>
+            <span>{t(profile.location, "栃木県小山市")}</span>
             <span className="h-3 w-px bg-panel-border" />
-            <span>Full-Stack · AI · Streaming</span>
+            <span>{t("Full-Stack · AI · Streaming", "開発・AI・配信")}</span>
           </motion.div>
         </div>
 
@@ -124,10 +135,10 @@ export function Hero() {
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1 }}
         className="relative z-10 mx-auto mb-8 flex flex-col items-center gap-2 text-ink-faint transition-colors hover:text-signal-cyan"
-        aria-label="Scroll to about section"
+        aria-label={t("Scroll to about section", "プロフィールへ")}
       >
         <span className="font-mono text-[10px] uppercase tracking-[0.3em]">
-          Scroll
+          {t("Scroll", "スクロール")}
         </span>
         <motion.span
           animate={{ y: [0, 6, 0] }}

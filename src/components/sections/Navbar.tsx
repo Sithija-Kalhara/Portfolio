@@ -1,19 +1,23 @@
 "use client";
 
+import { useLang, useT } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Stack", href: "#stack" },
-  { label: "Focus", href: "#focus" },
-  { label: "Stream", href: "#stream" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", ja: "プロフィール", href: "#about" },
+  { label: "Stack", ja: "技術", href: "#stack" },
+  { label: "Projects", ja: "制作", href: "#projects" },
+  { label: "Stream", ja: "配信", href: "#stream" },
+  { label: "Writing", ja: "記事", href: "#writing" },
+  { label: "Contact", ja: "お問い合わせ", href: "#contact" },
 ];
 
 export function Navbar() {
+  const t = useT();
+  const lang = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -53,12 +57,12 @@ export function Navbar() {
           <span className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-signal-violet/40 bg-panel font-display text-sm font-bold text-signal-cyan transition-colors group-hover:border-signal-cyan/60">
             SK
           </span>
-          <span className="font-mono text-[13px] uppercase tracking-[0.2em] text-ink-dim transition-colors group-hover:text-ink">
-            Sithija<span className="text-signal-violet-light">.</span>com
+          <span className="font-mono text-[13px] tracking-[0.08em] text-ink-dim transition-colors group-hover:text-ink">
+            sithijakalhara<span className="text-signal-violet-light">.</span>com
           </span>
         </a>
 
-        <div className="hidden items-center gap-9 lg:flex">
+        <div className="hidden items-center gap-7 lg:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -66,28 +70,39 @@ export function Navbar() {
               onClick={(e) => handleNavClick(e, link.href)}
               className="group relative font-mono text-[12px] uppercase tracking-[0.18em] text-ink-dim transition-colors hover:text-ink"
             >
-              {link.label}
+              {t(link.label, link.ja)}
               <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-gradient-to-r from-signal-violet-light to-signal-cyan transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </div>
 
+        <div className="flex items-center gap-3">
+        <a
+          href={lang === "ja" ? "/" : "/ja"}
+          hrefLang={lang === "ja" ? "en" : "ja"}
+          lang={lang === "ja" ? "en" : "ja"}
+          className="rounded-full border border-panel-border bg-panel/60 px-4 py-2 font-mono text-[12px] text-ink-dim transition-all hover:border-signal-cyan/50 hover:text-signal-cyan"
+        >
+          {lang === "ja" ? "English" : "日本語"}
+        </a>
         <a
           href="#contact"
           onClick={(e) => handleNavClick(e, "#contact")}
           className="hidden items-center gap-2 rounded-full border border-panel-border bg-panel/60 px-5 py-2 font-mono text-[12px] uppercase tracking-[0.15em] text-ink transition-all hover:border-signal-cyan/50 hover:text-signal-cyan lg:flex"
         >
           <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-signal-crimson" />
-          Let&apos;s Talk
+          {t("Let's Talk", "相談する")}
         </a>
 
         <button
-          aria-label="Toggle menu"
+          aria-label={t("Toggle menu", "メニュー")}
+          aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
           className="flex h-10 w-10 items-center justify-center rounded-lg border border-panel-border bg-panel/60 text-ink lg:hidden"
         >
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -107,7 +122,7 @@ export function Navbar() {
                   onClick={(e) => handleNavClick(e, link.href)}
                   className="rounded-lg px-3 py-3 font-mono text-sm uppercase tracking-[0.15em] text-ink-dim transition-colors hover:bg-panel hover:text-ink"
                 >
-                  {link.label}
+                  {t(link.label, link.ja)}
                 </a>
               ))}
               <a
@@ -115,7 +130,7 @@ export function Navbar() {
                 onClick={(e) => handleNavClick(e, "#contact")}
                 className="mt-2 flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 font-mono text-[12px] uppercase tracking-[0.15em] text-void"
               >
-                Let&apos;s Talk
+                {t("Let's Talk", "相談する")}
               </a>
             </div>
           </motion.div>

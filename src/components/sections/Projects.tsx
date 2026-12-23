@@ -1,23 +1,23 @@
 "use client";
 
+import { useLang, useT } from "@/lib/i18n";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Github, ArrowUpRight, Star } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionTag } from "@/components/ui/SectionTag";
 import { projects, type Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
-const statusConfig = {
-  active:    { label: "Active",    class: "text-signal-cyan border-signal-cyan/40 bg-signal-cyan/10" },
-  live:      { label: "Live",      class: "text-emerald-400 border-emerald-400/40 bg-emerald-400/10" },
-  building:  { label: "Building",  class: "text-signal-violet-light border-signal-violet/40 bg-signal-violet/10" },
-  planning:  { label: "Planning",  class: "text-ink-dim border-panel-border bg-panel/40" },
+const statusClass = {
+  active:   "text-signal-cyan border-signal-cyan/40 bg-signal-cyan/10",
+  live:     "text-emerald-400 border-emerald-400/40 bg-emerald-400/10",
+  building: "text-signal-violet-light border-signal-violet/40 bg-signal-violet/10",
 };
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const t = useT();
+  const lang = useLang();
   const [hovered, setHovered] = useState(false);
-  const status = statusConfig[project.status];
 
   return (
     <motion.div
@@ -49,30 +49,30 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               </h3>
               {project.featured && (
                 <span className="flex items-center gap-1 rounded-full border border-signal-violet/40 bg-signal-violet/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-signal-violet-light">
-                  <Star size={8} fill="currentColor" /> Featured
+                  <Star size={8} fill="currentColor" /> {t("Featured", "注目")}
                 </span>
               )}
             </div>
             <p className="mt-0.5 font-mono text-[11px] text-ink-faint">
-              {project.tagline}
+              {project.tagline[lang]}
             </p>
           </div>
           <span className={cn(
             "shrink-0 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider",
-            status.class
+            statusClass[project.kind]
           )}>
-            {status.label}
+            {project.status[lang]}
           </span>
         </div>
 
         {/* description */}
-        <p className="mt-4 text-sm leading-relaxed text-ink-dim line-clamp-3">
-          {project.description}
+        <p className="mt-4 text-sm leading-relaxed text-ink-dim">
+          {project.description[lang]}
         </p>
 
         {/* highlights */}
         <ul className="mt-4 space-y-1.5">
-          {project.highlights.slice(0, 3).map((h) => (
+          {project.points[lang].slice(0, 3).map((h) => (
             <li key={h} className="flex items-start gap-2 font-mono text-[11px] text-ink-dim">
               <span className="mt-0.5 text-signal-cyan">▸</span>
               {h}
@@ -103,6 +103,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`${project.name}: ${t("source code on GitHub", "GitHubのソースコード")}`}
                 className="flex h-8 w-8 items-center justify-center rounded-lg border border-panel-border text-ink-faint transition-colors hover:border-signal-violet/40 hover:text-ink"
               >
                 <Github size={14} />
@@ -115,7 +116,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 rounded-lg border border-panel-border bg-panel/40 px-3 py-1.5 font-mono text-[11px] text-ink-dim transition-all hover:border-signal-cyan/40 hover:text-signal-cyan"
               >
-                Visit <ArrowUpRight size={12} />
+                {t("Visit", "見る")} <ArrowUpRight size={12} />
               </a>
             )}
           </div>
@@ -126,6 +127,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export function Projects() {
+  const t = useT();
   const [filter, setFilter] = useState<"all" | "featured">("all");
   const filtered = filter === "featured" ? projects.filter((p) => p.featured) : projects;
 
@@ -140,7 +142,7 @@ export function Projects() {
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <Reveal delay={0.05}>
             <h2 className="max-w-xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-              Things I&apos;ve built.
+              {t("Things I've built.", "これまでの制作。")}
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
@@ -156,7 +158,7 @@ export function Projects() {
                       : "border-panel-border bg-panel/40 text-ink-faint hover:text-ink"
                   )}
                 >
-                  {f}
+                  {f === "all" ? t("all", "すべて") : t("featured", "注目")}
                 </button>
               ))}
             </div>
