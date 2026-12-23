@@ -10,15 +10,19 @@ const KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
 export function Contact({ lang }: { lang: Lang }) {
   const t = copy[lang].contact;
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "mail" | "failed">("idle");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    // Without EmailJS settings, hand the message to the visitor's own email app.
+    if (!SERVICE || !TEMPLATE || !KEY) {
+      window.location.href = `${links.email}?subject=${encodeURIComponent(`Message from ${f.name}`)}&body=${encodeURIComponent(`${f.message}\n\n${f.name}\n${f.email}`)}`;
+      return setStatus("mail");
+    }
     setStatus("sending");
     try {
-      if (!SERVICE || !TEMPLATE || !KEY) throw new Error("EmailJS is not configured");
       const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.send(SERVICE, TEMPLATE, { from_name: f.name, from_email: f.email, reply_to: f.email, message: f.message, to_email: EMAIL }, KEY);
       form.reset();
@@ -41,7 +45,7 @@ export function Contact({ lang }: { lang: Lang }) {
           <button className="button" disabled={status === "sending"}>{status === "sending" ? t.sending : t.send}</button>
           <p role="status" className="form-status">
             {status === "sent" && t.sent}
-            {status === "failed" && <>{t.failed} <a className="text-link" href={links.email}>{EMAIL}</a></>}
+            {(status === "failed" || status === "mail") && <>{status === "mail" ? t.mail : t.failed} <a className="text-link" href={links.email}>{EMAIL}</a></>}
           </p>
         </form>
         <ul className="contact-links">

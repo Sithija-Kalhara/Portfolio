@@ -18,6 +18,19 @@ async function fetchLive() {
   return { type: "live" as const, videoId: v.id.videoId, title: v.snippet.title, thumbnail: v.snippet.thumbnails?.high?.url };
 }
 
+// Costs 1 quota unit. Used when YouTube refuses the RSS feed to the server.
+async function fetchLatest() {
+  if (!API_KEY) return null;
+  const uploads = CHANNEL_ID.replace(/^UC/, "UU");
+  const res = await fetch(
+    `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=1&playlistId=${uploads}&key=${API_KEY}`,
+    { next: { revalidate: 900 } }
+  );
+  const v = (await res.json()).items?.[0]?.snippet;
+  if (!v) return null;
+  return { type: "video" as const, videoId: v.resourceId.videoId, title: v.title, thumbnail: v.thumbnails?.high?.url };
+}
+
 async function fetchViaRSS() {
   const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
   const res    = await fetch(rssUrl, { next: { revalidate: 900 } });
@@ -43,7 +56,7 @@ async function fetchViaRSS() {
 
 export async function GET() {
   const live = await fetchLive().catch(() => null);
-  const data = live ?? (await fetchViaRSS().catch(() => null));
+  const data = live ?? (await fetchViaRSS().catch(() => null)) ?? (await fetchLatest().catch(() => null));
   return data
     ? NextResponse.json(data)
     : NextResponse.json({ error: "No videos found" }, { status: 502, headers: { "Cache-Control": "no-store" } });
