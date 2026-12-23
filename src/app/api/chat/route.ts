@@ -29,28 +29,34 @@ SITHIJA KALHARA PROFILE:
 
 ROLES: Full-Stack Developer, Founder of Eyerone, AI Data Analyst, Gaming Content Creator, UI/UX Designer
 
-TECH: React 95%, Next.js 92%, Tailwind 94%, JS 96%, TS 88%, Three.js 80%, Node.js 90%, Express 87%, Python 40%, MongoDB 85%, Cloudflare 75%, Docker 78%
+TECH: React, Next.js, TypeScript, JavaScript, Tailwind, Three.js, Node.js, Express, MongoDB, Python, Cloudflare, Docker. Do not give percentages or ratings.
 
 PROJECTS:
-1. Eyerone (eyerone.com) — ACTIVE — Solo-built social media + live streaming. Next.js, Node, MongoDB, Cloudflare R2, HLS, Stripe, passkey auth, Flicks
-2. sithijakalhara.com — Portfolio. Next.js 14, Three.js, Framer Motion, NEXUS AI
-3. Mr. Flexy — YouTube @mrflexy1, TikTok @mr._.flexy. Apex, Free Fire, CoC
-4. CartoonLK (cartoonlk.com) | ZeylonJourney (zeylonjourney.com)
+1. Eyerone (eyerone.com) — COMING 2027, not public yet. Solo-built social and live-streaming platform for gamers and creators. Next.js, Node, MongoDB, Cloudflare R2, HLS, Stripe, passkeys, Flicks short videos
+2. CartoonLK (cartoonlk.com) — live. Sinhala cartoon streaming site, run non-commercially
+3. Hesh Lankan Mart — in development. Sri Lankan groceries for customers in Malaysia
+4. Air Music Player Controller — two-person team project. Hand gestures control music. Python, MediaPipe
+5. J.A.R.V.I.S. — in development. Desktop voice assistant in Python with a local model (Ollama)
+6. Gesture 3D Hologram — open source on GitHub. Three.js, MediaPipe
+7. Mr. Flexy — gaming channel. YouTube @mrflexy1, TikTok @mr._.flexy
 
 SOCIAL LINKS:
 - YouTube: https://www.youtube.com/@mrflexy1
 - TikTok: https://www.tiktok.com/@mr._.flexy
 - LinkedIn: https://www.linkedin.com/in/sithija-kalhara/
 - GitHub: https://github.com/Sithija-Kalhara
+- dev.to: https://dev.to/sithija_kalhara
 - Facebook personal: https://www.facebook.com/sithijakalhara0/
 - Facebook gaming: https://www.facebook.com/mrflexy2/
 - Instagram: https://www.instagram.com/sithija_kalhara2/
 - WhatsApp: https://wa.me/94712058956
 
-BACKGROUND: Started coding 2019, self-taught. Studying Chuo College of AI Japan. Founded Eyerone 2023.
+BACKGROUND: Started coding 2019, self-taught. Studying AI and data science at Chuo College of AI (中央AI専門学校), Oyama, since 2026. Founded Eyerone 2023.
 AVAILABILITY: Open to collaborations, freelance, AI projects.
 
-UI NAV: Add at end when relevant — SCROLL_TO:projects / SCROLL_TO:stack / SCROLL_TO:contact / SCROLL_TO:about / SCROLL_TO:stream / SCROLL_TO:experience / SCROLL_TO:stats`;
+UI NAV: Add at end when relevant — SCROLL_TO:projects / SCROLL_TO:stack / SCROLL_TO:contact / SCROLL_TO:about / SCROLL_TO:stream / SCROLL_TO:experience / SCROLL_TO:stats / SCROLL_TO:writing
+
+If a question isn't covered above, say you don't know and suggest contacting Sithija. Never invent facts, prices or availability.`;
 
 function isSinhala(text: string): boolean {
   return /[\u0D80-\u0DFF]/.test(text);
@@ -119,9 +125,9 @@ function getFallbackResponse(message: string, prevAIMessage = ""): { text: strin
     if (message.includes("සම්බන්ධ") || message.includes("කතා") || msg.includes("contact") || msg.includes("hire"))
       return { text: "Sithija හා contact කරන්නේ කොහොමද?\n\n📞 Call — +94712058956\n📧 Email — sithijakalhara2@gmail.com\n💬 WhatsApp\n💼 LinkedIn\n\nඕන ක්‍රමය කියන්න!", action: null };
     if (message.includes("project") || message.includes("ව්‍යාපෘති") || message.includes("eyerone"))
-      return { text: "ප්‍රධාන project: **Eyerone.com** — ඔහු තනිවම හැදූ social media & live streaming platform! HLS, gifts, EyeCoin/Stripe, passkey auth. Epic! 🚀", action: "projects" };
+      return { text: "ප්‍රධාන project: **Eyerone.com** — ඔහු තනිවම හැදූ social media & live streaming platform (coming 2027)! HLS, gifts, EyeCoin/Stripe, passkey auth. Epic! 🚀", action: "projects" };
     if (msg.includes("skill") || msg.includes("tech") || message.includes("දක්ෂතා"))
-      return { text: "Tech stack: **React 95%, Next.js 92%, Node.js 90%, TypeScript 88%**, MongoDB, Three.js, Cloudflare, Docker + AI (Claude, OpenAI, Gemini)! 🔥", action: "stack" };
+      return { text: "Tech stack: **React, Next.js, Node.js, TypeScript**, MongoDB, Three.js, Cloudflare, Docker + AI (Claude, OpenAI, Gemini)! 🔥", action: "stack" };
     if (message.includes("කවුද") || message.includes("සිතිජ") || msg.includes("about") || msg.includes("who"))
       return { text: "**සිතිජ කල්හාර** — Sri Lanka ඉදල Japan (Oyama) ගිය Full-Stack Developer. Eyerone Founder, AI student, Mr. Flexy gaming creator. 2019 ඉදල code! 💪", action: "about" };
     if (message.includes("nexus") || message.includes("ඔයා කවුද"))
@@ -148,9 +154,9 @@ function getFallbackResponse(message: string, prevAIMessage = ""): { text: strin
     if (msg.includes("email") || message.includes("メール"))
       return { text: "📧 シティジャにメールを送りますか？\n\nお名前とメッセージを入力してください：\n\n_例: 田中 — こんにちは、ウェブサイトを作りたいです_", action: null };
     if (msg.includes("project") || message.includes("プロジェクト") || message.includes("eyerone"))
-      return { text: "主なプロジェクト: **Eyerone.com** — ソーシャルメディア & ライブ配信プラットフォームを一人で構築！HLS, ギフトシステム, EyeCoin決済, パスキー認証。🚀", action: "projects" };
+      return { text: "主なプロジェクト: **Eyerone.com** — ソーシャルメディア & ライブ配信プラットフォームを一人で構築中（2027年公開予定）！HLS, ギフトシステム, EyeCoin決済, パスキー認証。🚀", action: "projects" };
     if (msg.includes("skill") || msg.includes("tech") || message.includes("スキル") || message.includes("技術"))
-      return { text: "技術スタック: **React 95%, Next.js 92%, Node.js 90%, TypeScript 88%**、MongoDB、Three.js、Cloudflare、Docker、AI統合（Claude, OpenAI, Gemini）! 🔥", action: "stack" };
+      return { text: "技術スタック: **React, Next.js, Node.js, TypeScript**、MongoDB、Three.js、Cloudflare、Docker、AI統合（Claude, OpenAI, Gemini）! 🔥", action: "stack" };
     if (msg.includes("about") || msg.includes("who") || message.includes("誰") || message.includes("シティジャ") || message.includes("sithija"))
       return { text: "**シティジャ・カルハラ** — スリランカ出身、日本（小山市）在住のフルスタック開発者。Eyeroneの創設者、AIを学ぶ学生、Mr. Flexyとしてゲーム配信者。2019年からコーディング！💪", action: "about" };
     if (msg.includes("nexus") || message.includes("あなたは誰") || message.includes("何者"))
@@ -185,9 +191,9 @@ function getFallbackResponse(message: string, prevAIMessage = ""): { text: strin
   if (msg.includes("all") && prevAIMessage.includes("contact"))
     return { text: "All contact options:\n📞 **Call/WhatsApp**: +94712058956\n📧 **Email**: sithijakalhara2@gmail.com\n💼 **LinkedIn**: linkedin.com/in/sithija-kalhara\n💬 **WhatsApp**: wa.me/94712058956", action: "contact" };
   if (msg.includes("project") || msg.includes("eyerone"))
-    return { text: "Sithija's flagship: **Eyerone.com** — solo-built social media & live streaming platform! HLS, TikTok-style gifts, EyeCoin/Stripe, passkey auth. 🚀", action: "projects" };
+    return { text: "Sithija's flagship: **Eyerone.com** — solo-built social media & live streaming platform (coming 2027)! HLS, TikTok-style gifts, EyeCoin/Stripe, passkey auth. 🚀", action: "projects" };
   if (msg.includes("skill") || msg.includes("tech") || msg.includes("stack"))
-    return { text: "Sithija's stack 🔥 — **React 95%, Next.js 92%, Node.js 90%, TypeScript 88%**, MongoDB, Three.js, Cloudflare, Docker + AI APIs!", action: "stack" };
+    return { text: "Sithija's stack 🔥 — **React, Next.js, Node.js, TypeScript**, MongoDB, Three.js, Cloudflare, Docker + AI APIs!", action: "stack" };
   if (msg.includes("gaming") || msg.includes("flexy") || msg.includes("stream"))
     return { text: "As **Mr. Flexy** — YouTube @mrflexy1, TikTok @mr._.flexy. Apex Legends, Free Fire, CoC. Bilingual Sinhala+English! 🎮", action: "stream" };
   if (msg.includes("experience") || msg.includes("education") || msg.includes("chuo") || msg.includes("background"))
@@ -204,6 +210,9 @@ function getFallbackResponse(message: string, prevAIMessage = ""): { text: strin
 export async function POST(req: NextRequest) {
   try {
     const { messages, lang } = await req.json();
+    const valid = Array.isArray(messages) && messages.length > 0 && messages.length <= 12 &&
+      messages.every((m) => typeof m?.content === "string" && m.content.length <= 4000);
+    if (!valid) return NextResponse.json({ error: "Invalid messages" }, { status: 400 });
     const lastContent  = messages[messages.length - 1]?.content || "";
     const prevAIMsg    = messages.length >= 2 ? messages[messages.length - 2]?.content || "" : "";
     const isSi         = lang === "si" || isSinhala(lastContent);
@@ -223,10 +232,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(getFallbackResponse(lastContent, prevAIMsg));
     }
 
-    const urls = [
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent",
-    ];
+    const urls = [process.env.GEMINI_MODEL, "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+      .filter(Boolean)
+      .map((model) => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`);
 
     const lastMessage = messages[messages.length - 1];
     const history = messages.slice(0, -1).map((m: { role: string; content: string }) => ({
@@ -247,16 +255,16 @@ export async function POST(req: NextRequest) {
         const body = {
           system_instruction: { parts: [{ text: SITHIJA_CONTEXT + langInstruction }] },
           contents: [...history, { role: "user", parts: [{ text: userContent }] }],
-          generationConfig: { temperature: 0.8, maxOutputTokens: 300, topP: 0.9 },
+          generationConfig: { temperature: 0.8, maxOutputTokens: 1024, topP: 0.9 },
           safetySettings: [
             { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
             { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
           ],
         };
 
-        const res  = await fetch(`${GEMINI_URL}?key=${GEMINI_API_KEY}`, {
+        const res  = await fetch(GEMINI_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY },
           body: JSON.stringify(body),
         });
         const data = await res.json();
@@ -267,15 +275,7 @@ export async function POST(req: NextRequest) {
         const text = data.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
         if (!text) continue;
 
-        let action: string | null = null;
-        const lower = (text + " " + lastContent).toLowerCase();
-        if (lower.includes("scroll_to:projects") || lower.includes("project")) action = "projects";
-        else if (lower.includes("scroll_to:stack") || lower.includes("tech stack")) action = "stack";
-        else if (lower.includes("scroll_to:contact") || lower.includes("hire")) action = "contact";
-        else if (lower.includes("scroll_to:about")) action = "about";
-        else if (lower.includes("scroll_to:stream") || lower.includes("mr flexy")) action = "stream";
-        else if (lower.includes("scroll_to:experience")) action = "experience";
-        else if (lower.includes("scroll_to:stats")) action = "stats";
+        const action = text.match(/SCROLL_TO:(\w+)/)?.[1] ?? null;
 
         return NextResponse.json({ text: text.replace(/SCROLL_TO:\w+/g, "").trim(), action });
       } catch { continue; }

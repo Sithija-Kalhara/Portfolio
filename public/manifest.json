@@ -1,11 +1,11 @@
 {
-  "name": "Sithija Kalhara — Full-Stack Developer & Streamer",
+  "name": "Sithija Kalhara",
   "short_name": "Sithija Kalhara",
-  "description": "Full-Stack Developer, Founder of Eyerone, AI Data Analyst, and Gaming Content Creator.",
+  "description": "Portfolio of Sithija Kalhara, full-stack developer and founder of Eyerone.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#05050a",
-  "theme_color": "#05050a",
+  "background_color": "#13284a",
+  "theme_color": "#13284a",
   "icons": [
     {
       "src": "/icon-192.png",

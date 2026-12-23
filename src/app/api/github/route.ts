@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 export const runtime = "edge";
-// Cache එක instant clear කරගන්න revalidate එක 0 කරන්න (නැතහොත් dynamic කරන්න)
+// Runs per request, but Vercel's CDN keeps a good answer for 30 minutes (see Cache-Control below).
 export const dynamic = "force-dynamic";
 
 const GITHUB_USER = "Sithija-Kalhara";
@@ -185,7 +185,7 @@ export async function GET() {
       },
       {
         headers: {
-          "Cache-Control": "no-store, max-age=0",
+          "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=86400",
         },
       }
     );
