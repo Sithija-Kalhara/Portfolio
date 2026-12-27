@@ -30,27 +30,16 @@ export const projects: Project[] = [
       en: "A social and live-streaming platform for gamers and creators",
       ja: "ゲーマーとクリエイターのためのSNS・ライブ配信プラットフォーム",
     },
+    // Teaser only until launch — no features, stack or architecture in public.
     description: {
-      en: "Posts, short videos, live streams, chats and communities in one place. I founded it and have built all of it myself, from the database to the gift animations.",
-      ja: "投稿、ショート動画、ライブ配信、チャット、コミュニティをひとつにまとめたサービスです。創業者として、データベースからギフトの演出まで、すべて一人で開発しています。",
+      en: "Something new for gamers and creators. I founded it and I'm building it myself. More at launch.",
+      ja: "ゲーマーとクリエイターのための新しいサービス。創業者として自ら開発中です。詳細は公開時に。",
     },
     points: {
-      en: [
-        "Live streaming: HLS segments stored on and served from Cloudflare R2",
-        "Payments: coin purchases through Stripe, credited exactly once even when webhooks repeat",
-        "Sign-in: passkeys, with two-factor codes by app or email",
-        "Gifts: 50 animated gifts in five tiers, validated on the server",
-        "Flicks: a feed of short videos",
-      ],
-      ja: [
-        "ライブ配信:HLSセグメントをCloudflare R2に保存して配信",
-        "決済:Stripeでコインを購入。Webhookが重複しても付与は必ず一度だけ",
-        "ログイン:パスキーに加え、アプリまたはメールによる二段階認証",
-        "ギフト:5段階・50種類のアニメーションギフトをサーバー側で検証",
-        "Flicks:ショート動画のフィード",
-      ],
+      en: ["Founder · built independently", "Launching 2027"],
+      ja: ["創業者・単独開発", "2027年公開予定"],
     },
-    stack: ["Next.js", "Node.js", "Express", "MongoDB", "Cloudflare R2", "Stripe", "HLS"],
+    stack: [],
     url: "https://www.eyerone.com",
   },
   {
@@ -204,10 +193,10 @@ export const timeline: TimelineItem[] = [
     type: "work",
     description:
       {
-      en: "Founded and solely built Eyerone — a full social media and live streaming platform. Handling everything from architecture design to deployment, payments, and real-time streaming infrastructure.",
-      ja: "SNS・ライブ配信プラットフォーム「Eyerone」を創業し、一人で開発。設計からデプロイ、決済、リアルタイム配信の基盤まで、すべてを担当しています。",
+      en: "Founded Eyerone and building it independently, end to end. Launching 2027.",
+      ja: "Eyeroneを創業し、一人で開発中。2027年公開予定。",
     },
-    tags: ["Next.js", "Node.js", "Cloudflare", "Stripe", "HLS"],
+    tags: ["Founder", "Product"],
     current: true,
   },
   {

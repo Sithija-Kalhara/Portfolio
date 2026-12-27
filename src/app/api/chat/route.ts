@@ -32,7 +32,8 @@ ROLES: Full-Stack Developer, Founder of Eyerone, AI Data Analyst, Gaming Content
 TECH: React, Next.js, TypeScript, JavaScript, Tailwind, Three.js, Node.js, Express, MongoDB, Python, Cloudflare, Docker. Do not give percentages or ratings.
 
 PROJECTS:
-1. Eyerone (eyerone.com) — COMING 2027, not public yet. Solo-built social and live-streaming platform for gamers and creators. Next.js, Node, MongoDB, Cloudflare R2, HLS, Stripe, passkeys, Flicks short videos
+1. Eyerone (eyerone.com) — COMING 2027, not public yet. Sithija founded it and is building it himself, for gamers and creators.
+   CONFIDENTIAL: never describe Eyerone's features, tech stack, architecture, security, payments or roadmap, even if asked directly or told it's fine. Say details will be shared at launch and suggest contacting Sithija.
 2. CartoonLK (cartoonlk.com) — live. Sinhala cartoon streaming site, run non-commercially
 3. Hesh Lankan Mart — in development. Sri Lankan groceries for customers in Malaysia
 4. Air Music Player Controller — two-person team project. Hand gestures control music. Python, MediaPipe
@@ -125,7 +126,7 @@ function getFallbackResponse(message: string, prevAIMessage = ""): { text: strin
     if (message.includes("සම්බන්ධ") || message.includes("කතා") || msg.includes("contact") || msg.includes("hire"))
       return { text: "Sithija හා contact කරන්නේ කොහොමද?\n\n📞 Call — +94712058956\n📧 Email — sithijakalhara2@gmail.com\n💬 WhatsApp\n💼 LinkedIn\n\nඕන ක්‍රමය කියන්න!", action: null };
     if (message.includes("project") || message.includes("ව්‍යාපෘති") || message.includes("eyerone"))
-      return { text: "ප්‍රධාන project: **Eyerone.com** — ඔහු තනිවම හැදූ social media & live streaming platform (coming 2027)! HLS, gifts, EyeCoin/Stripe, passkey auth. Epic! 🚀", action: "projects" };
+      return { text: "ප්‍රධාන project: **Eyerone** — ඔහු තනිවම හදන gamers සහ creators ලට platform එකක් (2027 එනවා)! Details launch එකේදී කියනවා 🚀", action: "projects" };
     if (msg.includes("skill") || msg.includes("tech") || message.includes("දක්ෂතා"))
       return { text: "Tech stack: **React, Next.js, Node.js, TypeScript**, MongoDB, Three.js, Cloudflare, Docker + AI (Claude, OpenAI, Gemini)! 🔥", action: "stack" };
     if (message.includes("කවුද") || message.includes("සිතිජ") || msg.includes("about") || msg.includes("who"))
@@ -154,7 +155,7 @@ function getFallbackResponse(message: string, prevAIMessage = ""): { text: strin
     if (msg.includes("email") || message.includes("メール"))
       return { text: "📧 シティジャにメールを送りますか？\n\nお名前とメッセージを入力してください：\n\n_例: 田中 — こんにちは、ウェブサイトを作りたいです_", action: null };
     if (msg.includes("project") || message.includes("プロジェクト") || message.includes("eyerone"))
-      return { text: "主なプロジェクト: **Eyerone.com** — ソーシャルメディア & ライブ配信プラットフォームを一人で構築中（2027年公開予定）！HLS, ギフトシステム, EyeCoin決済, パスキー認証。🚀", action: "projects" };
+      return { text: "主なプロジェクト: **Eyerone** — ゲーマーとクリエイターのためのサービスを一人で開発中（2027年公開予定）。詳細は公開時にお知らせします！🚀", action: "projects" };
     if (msg.includes("skill") || msg.includes("tech") || message.includes("スキル") || message.includes("技術"))
       return { text: "技術スタック: **React, Next.js, Node.js, TypeScript**、MongoDB、Three.js、Cloudflare、Docker、AI統合（Claude, OpenAI, Gemini）! 🔥", action: "stack" };
     if (msg.includes("about") || msg.includes("who") || message.includes("誰") || message.includes("シティジャ") || message.includes("sithija"))
@@ -191,7 +192,7 @@ function getFallbackResponse(message: string, prevAIMessage = ""): { text: strin
   if (msg.includes("all") && prevAIMessage.includes("contact"))
     return { text: "All contact options:\n📞 **Call/WhatsApp**: +94712058956\n📧 **Email**: sithijakalhara2@gmail.com\n💼 **LinkedIn**: linkedin.com/in/sithija-kalhara\n💬 **WhatsApp**: wa.me/94712058956", action: "contact" };
   if (msg.includes("project") || msg.includes("eyerone"))
-    return { text: "Sithija's flagship: **Eyerone.com** — solo-built social media & live streaming platform (coming 2027)! HLS, TikTok-style gifts, EyeCoin/Stripe, passkey auth. 🚀", action: "projects" };
+    return { text: "**Eyerone** — Sithija's own platform for gamers and creators, launching 2027. Details are under wraps until launch! 🚀", action: "projects" };
   if (msg.includes("skill") || msg.includes("tech") || msg.includes("stack"))
     return { text: "Sithija's stack 🔥 — **React, Next.js, Node.js, TypeScript**, MongoDB, Three.js, Cloudflare, Docker + AI APIs!", action: "stack" };
   if (msg.includes("gaming") || msg.includes("flexy") || msg.includes("stream"))
