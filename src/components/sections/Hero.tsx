@@ -9,7 +9,7 @@ import { TypewriterRoles } from "@/components/ui/TypewriterRoles";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
-import portrait from "../../../public/sithija-kalhara-cutout.webp";
+import portrait from "../../../public/sithija-kalhara-portrait.webp";
 
 // Real work shown under the CTAs — replaces "trusted by" style logo strips.
 const SHIPPED = [
@@ -211,7 +211,7 @@ export function Hero() {
             sub={t("Founder · solo build", "創業者・単独開発")}
             icon="◆"
             iconClass="bg-signal-violet/20 text-signal-violet-light"
-            className="right-2 top-[56%] lg:right-auto lg:left-[2%] lg:top-[30%]"
+            className="right-2 top-[56%] lg:right-auto lg:left-[2%] lg:top-[19%]"
             delay={0.7}
           />
           <FloatTag
