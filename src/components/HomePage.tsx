@@ -13,12 +13,13 @@ import { TechGrid } from "@/components/sections/TechGrid";
 import { Writing } from "@/components/sections/Writing";
 import { StructuredData } from "@/components/StructuredData";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { ViewSwitch } from "@/components/os/ViewSwitch";
 import type { Lang } from "@/data/site";
 
 export function HomePage({ lang }: { lang: Lang }) {
-  return (
+  // Classic scrolling site: what phones and search engines get.
+  const classic = (
     <>
-      <StructuredData lang={lang} />
       <ScrollProgress />
       <Navbar />
       <main className="relative">
@@ -35,6 +36,23 @@ export function HomePage({ lang }: { lang: Lang }) {
       </main>
       <Footer />
       <NEXUSChat />
+    </>
+  );
+
+  // The same sections, reused as EyeroneOS app windows on desktop.
+  const panels = {
+    stack: <TechGrid />,
+    timeline: (<><Experience /><Focus /></>),
+    github: <GitHubStats />,
+    stream: <StreamSection />,
+    writing: <Writing lang={lang} />,
+    contact: <Contact />,
+  };
+
+  return (
+    <>
+      <StructuredData lang={lang} />
+      <ViewSwitch classic={classic} panels={panels} />
     </>
   );
 }

@@ -147,3 +147,24 @@ body::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* ── EyeroneOS ─────────────────────────────────────────────────────────── */
+/* hide the classic page on desktop until the OS mounts; reveal it again if
+   the OS never shows up (script error), so the page is never left blank */
+@keyframes classic-reveal { to { visibility: visible; } }
+html[data-os] .classic-root {
+  visibility: hidden;
+  animation: classic-reveal 0s 4s forwards;
+}
+
+/* classic sections reused inside app windows: tighter spacing, full width */
+.os-app > section,
+.os-app > * > section,
+.os-app section[id] {
+  padding-top: 2.25rem !important;
+  padding-bottom: 2.5rem !important;
+}
+.os-app .max-w-7xl { max-width: none; }
+.os-app .lg\:px-10 { padding-left: 1.75rem; padding-right: 1.75rem; }
+.os-app::-webkit-scrollbar { width: 10px; }
+.os-app::-webkit-scrollbar-thumb { background: rgba(255,255,255,.08); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }

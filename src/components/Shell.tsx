@@ -7,7 +7,7 @@ import type { Lang } from "@/data/site";
 
 export function Shell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang={lang} className="dark scroll-smooth">
+    <html suppressHydrationWarning lang={lang} className="dark scroll-smooth">
       <body className="font-body antialiased bg-void text-ink">
         <LangProvider value={lang}>{children}</LangProvider>
       </body>
