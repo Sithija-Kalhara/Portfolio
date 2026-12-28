@@ -16,12 +16,12 @@ const text = {
 
 const flexy = {
   en: {
-    title: "Who is Mr. Flexy? Sithija Kalhara, Gaming Streamer and Developer",
-    description: "Mr. Flexy is Sithija Kalhara, a Sri Lankan gaming streamer and full-stack developer living in Oyama, Japan. Find his YouTube, TikTok and Facebook channels.",
+    title: "Mr. Flexy (@mrflexy1) | Gaming YouTube Channel by Sithija Kalhara",
+    description: "Mr. Flexy (Mr.Flexy, @mrflexy1) is the Sinhala and English gaming YouTube channel of Sithija Kalhara, a Sri Lankan streamer and developer in Japan. Watch the videos.",
   },
   ja: {
-    title: "Mr. Flexyとは? シティジャ・カルハーラ | ゲーム配信者・開発者",
-    description: "Mr. Flexyは、栃木県小山市在住のスリランカ出身ゲーム配信者・フルスタック開発者、シティジャ・カルハーラ(Sithija Kalhara)です。",
+    title: "Mr. Flexy (@mrflexy1) | シティジャ・カルハーラのゲームYouTubeチャンネル",
+    description: "Mr. Flexy(@mrflexy1)は、栃木県小山市在住のスリランカ出身ゲーム配信者・開発者、シティジャ・カルハーラ(Sithija Kalhara)のYouTubeチャンネルです。",
   },
 };
 

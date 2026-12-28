@@ -1,4 +1,5 @@
 import { BASE_URL, links, PORTRAIT, type Lang } from "@/data/site";
+import { CHANNEL_ID } from "@/lib/youtube";
 
 /** Tells search engines that Sithija Kalhara and Mr. Flexy are one person: a single Person with both names. */
 export function StructuredData({ lang, page = "home" }: { lang: Lang; page?: "home" | "flexy" }) {
@@ -21,7 +22,7 @@ export function StructuredData({ lang, page = "home" }: { lang: Lang; page?: "ho
         name: "Sithija Kalhara",
         givenName: "Sithija",
         familyName: "Kalhara",
-        alternateName: ["Mr. Flexy", "Mr.Flexy", "mrflexy1", "シティジャ・カルハーラ", "සිතිජ කල්හාර"],
+        alternateName: ["Mr. Flexy", "Mr.Flexy", "MrFlexy", "mrflexy1", "シティジャ・カルハーラ", "සිතිජ කල්හාර"],
         url: BASE_URL,
         mainEntityOfPage: { "@id": `${url}#page` },
         image: { "@type": "ImageObject", url: PORTRAIT, width: 1200, height: 1200, caption: "Sithija Kalhara, also known as Mr. Flexy" },
@@ -32,7 +33,7 @@ export function StructuredData({ lang, page = "home" }: { lang: Lang; page?: "ho
         knowsAbout: ["React", "Next.js", "TypeScript", "Node.js", "MongoDB", "Cloudflare", "Three.js", "Python", "Artificial intelligence", "Video game live streaming"],
         homeLocation: { "@type": "Place", name: "Oyama, Tochigi, Japan" },
         nationality: { "@type": "Country", name: "Sri Lanka" },
-        sameAs: [links.github, links.linkedin, links.devto, links.youtube, links.tiktok, links.facebook, links.facebookGaming, links.instagram],
+        sameAs: [links.github, links.linkedin, links.devto, links.youtube, `https://www.youtube.com/channel/${CHANNEL_ID}`, links.tiktok, links.facebook, links.facebookGaming, links.instagram],
       },
       { "@type": "WebSite", "@id": `${BASE_URL}/#website`, name: "Sithija Kalhara", alternateName: "Mr. Flexy", url: BASE_URL, inLanguage: ["en", "ja"], author: { "@id": person } },
     ],

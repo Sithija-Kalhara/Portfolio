@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
+import { CHANNEL_ID } from "@/lib/youtube";
 
-const CHANNEL_ID = "UCFK9phR6Au3AVhUw95n71fQ"; // @mrflexy1
 const API_KEY    = process.env.YOUTUBE_API_KEY;
 
 export const revalidate = 900;
